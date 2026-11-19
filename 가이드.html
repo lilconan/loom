@@ -1,0 +1,666 @@
+<title>build-xxx 스킬 가이드</title>
+<style>
+  :root{
+    --ink:#161b22; --ink-soft:#525c6b; --ink-faint:#8891a0;
+    --paper:#f4f5f7; --surface:#ffffff; --surface-2:#eceef2;
+    --line:#dde1e7; --line-strong:#c3c9d3;
+    --accent:#2f5fd6; --accent-strong:#1e3fa0; --accent-soft:#e8edfc;
+    --tag-plan:#a8560f; --tag-plan-soft:#f7e9dc;
+    --tag-build:#0e7a6b; --tag-build-soft:#dff3ef;
+    --gate:#a3660c; --gate-soft:#f8ecd8;
+    --mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+    --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(22,27,34,.04), 0 8px 24px -12px rgba(22,27,34,.10);
+  }
+  :root[data-theme="dark"]{
+    --ink:#e7e9ee; --ink-soft:#aab2c0; --ink-faint:#727c8c;
+    --paper:#10141b; --surface:#161c26; --surface-2:#1c2431;
+    --line:#262e3b; --line-strong:#333d4d;
+    --accent:#7c9dff; --accent-strong:#aec1ff; --accent-soft:#1c2740;
+    --tag-plan:#e2984f; --tag-plan-soft:#3a2a1a;
+    --tag-build:#4fd9c4; --tag-build-soft:#123430;
+    --gate:#e0a84f; --gate-soft:#3a2f18;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#e7e9ee; --ink-soft:#aab2c0; --ink-faint:#727c8c;
+      --paper:#10141b; --surface:#161c26; --surface-2:#1c2431;
+      --line:#262e3b; --line-strong:#333d4d;
+      --accent:#7c9dff; --accent-strong:#aec1ff; --accent-soft:#1c2740;
+      --tag-plan:#e2984f; --tag-plan-soft:#3a2a1a;
+      --tag-build:#4fd9c4; --tag-build-soft:#123430;
+      --gate:#e0a84f; --gate-soft:#3a2f18;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+    }
+  }
+
+  *{box-sizing:border-box}
+  html{background:var(--paper)}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--sans); line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--accent-soft); color:var(--accent-strong); }
+
+  h1,h2,h3{ font-family:var(--sans); font-weight:700; text-wrap:balance; letter-spacing:-0.01em; color:var(--ink); margin:0; }
+  p{ margin:0; }
+  a{ color:var(--accent); }
+  code, .mono{ font-family:var(--mono); }
+
+  .wrap{ max-width:920px; margin:0 auto; padding:0 24px 96px; }
+
+  /* ---------- top nav ---------- */
+  .topnav{
+    position:sticky; top:0; z-index:20;
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topnav-inner{
+    max-width:920px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; gap:18px; overflow-x:auto;
+  }
+  .topnav-brand{ font-weight:700; font-size:14px; white-space:nowrap; color:var(--ink); flex:none; }
+  .topnav-links{ display:flex; gap:4px; flex:none; }
+  .topnav-links a{
+    font-size:13px; color:var(--ink-soft); text-decoration:none;
+    padding:6px 10px; border-radius:999px; white-space:nowrap;
+  }
+  .topnav-links a:hover{ background:var(--surface-2); color:var(--ink); }
+
+  /* ---------- header ---------- */
+  header.hero{ padding:56px 0 40px; }
+  .eyebrow{
+    font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--accent); display:flex; align-items:center; gap:8px; margin-bottom:14px;
+  }
+  .eyebrow .rule{ width:28px; height:1px; background:var(--accent); display:inline-block; }
+  h1.title{ font-size:clamp(28px,4vw,38px); line-height:1.15; margin-bottom:14px; }
+  .subtitle{ font-size:16px; color:var(--ink-soft); max-width:62ch; }
+
+  .schematic{
+    margin-top:32px; height:64px; position:relative;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between; padding:0 2px;
+  }
+  .schematic i{ display:block; width:1px; height:10px; background:var(--line-strong); }
+  .schematic .node{ width:6px; height:6px; border-radius:50%; background:var(--accent); flex:none; }
+
+  /* ---------- section ---------- */
+  section{ padding:44px 0; border-top:1px solid var(--line); }
+  section:first-of-type{ border-top:none; }
+  .section-head{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:20px; flex-wrap:wrap; }
+  h2.section-title{ font-size:22px; }
+  .section-note{ font-size:13px; color:var(--ink-faint); }
+
+  .lede{ font-size:15px; color:var(--ink-soft); max-width:68ch; margin-bottom:22px; }
+
+  /* ---------- overview cards (two-pipeline) ---------- */
+  .pipeline-intro{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px; }
+  @media (max-width:640px){ .pipeline-intro{ grid-template-columns:1fr; } }
+  .pipeline-intro .box{
+    border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; background:var(--surface);
+  }
+  .pipeline-intro .box .tag{ margin-bottom:8px; }
+  .pipeline-intro .box p{ font-size:14px; color:var(--ink-soft); }
+  .pipeline-intro .box .chain{ margin-top:10px; font-size:12.5px; font-family:var(--mono); color:var(--ink-faint); }
+
+  .gate-card{
+    display:flex; gap:14px; align-items:flex-start;
+    border:1px dashed var(--gate); background:var(--gate-soft);
+    border-radius:var(--radius); padding:16px 18px; margin-top:14px;
+  }
+  .gate-card .icon{ font-size:18px; flex:none; line-height:1; margin-top:1px; }
+  .gate-card h3{ font-size:14px; margin-bottom:4px; color:var(--ink); }
+  .gate-card p{ font-size:13.5px; color:var(--ink-soft); }
+
+  /* ---------- mermaid ---------- */
+  .diagram-frame{
+    border:1px solid var(--line); border-radius:var(--radius); background:var(--surface);
+    padding:18px; overflow-x:auto;
+  }
+
+  /* ---------- tag chips ---------- */
+  .tag{
+    display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:600;
+    padding:3px 9px; border-radius:999px; letter-spacing:.01em; line-height:1.4;
+  }
+  .tag.plan{ background:var(--tag-plan-soft); color:var(--tag-plan); }
+  .tag.build{ background:var(--tag-build-soft); color:var(--tag-build); }
+  .tag.gate{ background:var(--gate-soft); color:var(--gate); }
+  .tag.optin{ background:var(--surface-2); color:var(--ink-soft); }
+
+  /* ---------- collapsible groups ---------- */
+  details.group{
+    border:1px solid var(--line); border-radius:var(--radius); background:var(--surface);
+    margin-bottom:14px; overflow:hidden;
+  }
+  details.group + details.group{ margin-top:14px; }
+  details.group summary{
+    list-style:none; cursor:pointer; padding:16px 20px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  details.group summary::-webkit-details-marker{ display:none; }
+  .summary-left{ display:flex; align-items:center; gap:10px; }
+  .summary-left .count{ font-size:12px; color:var(--ink-faint); font-family:var(--mono); }
+  .summary-left h3{ font-size:16px; }
+  .chevron{ width:18px; height:18px; flex:none; color:var(--ink-faint); transition:transform .18s ease; }
+  details[open] > summary .chevron{ transform:rotate(90deg); }
+  .group-body{ padding:0 20px 20px; display:flex; flex-direction:column; gap:14px; }
+
+  /* ---------- skill card ---------- */
+  .card{
+    border:1px solid var(--line); border-radius:var(--radius); background:var(--paper);
+    padding:18px 20px;
+  }
+  .card-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+  .card-name{ font-family:var(--mono); font-size:14.5px; font-weight:600; color:var(--ink); }
+  .card-tags{ display:flex; gap:6px; flex-wrap:wrap; }
+  .card-trigger{ font-size:12.5px; color:var(--ink-faint); margin-bottom:14px; }
+  .card-trigger b{ color:var(--ink-soft); font-weight:600; }
+
+  .card-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:14px; }
+  @media (max-width:640px){ .card-grid{ grid-template-columns:1fr; } }
+  .card-field label{ display:block; font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:6px; }
+  .card-field .val{ font-size:13.5px; color:var(--ink-soft); }
+  .card-field .val code{ font-size:12px; background:var(--surface-2); padding:1px 5px; border-radius:4px; }
+
+  .steps{ margin-bottom:14px; }
+  .steps label{ display:block; font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:8px; }
+  .steps ol{ margin:0; padding-left:0; list-style:none; display:flex; flex-direction:column; gap:6px; }
+  .steps li{ display:flex; gap:8px; font-size:13.5px; color:var(--ink-soft); }
+  .steps li .n{ flex:none; width:18px; height:18px; border-radius:5px; background:var(--surface-2); color:var(--ink-faint);
+    font-size:10.5px; font-family:var(--mono); display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .steps li.is-gate .n{ background:var(--gate-soft); color:var(--gate); }
+  .steps li.is-gate{ color:var(--ink); }
+
+  .workers{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+  .worker-chip{
+    font-family:var(--mono); font-size:11.5px; padding:3px 8px; border-radius:6px;
+    background:var(--accent-soft); color:var(--accent-strong); border:1px solid transparent;
+  }
+  .worker-chip.seq{ background:transparent; border:1px solid var(--line-strong); color:var(--ink-faint); }
+
+  .card-flow{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-top:12px; border-top:1px solid var(--line); }
+  .flow-badge{
+    font-family:var(--mono); font-size:11.5px; padding:3px 8px; border-radius:6px;
+    background:var(--surface-2); color:var(--ink-soft);
+  }
+  .flow-arrow{ color:var(--ink-faint); font-size:12px; }
+
+  /* ---------- reference table ---------- */
+  .ref-table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  .ref-table th{
+    text-align:left; font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase;
+    color:var(--ink-faint); padding:0 12px 10px; border-bottom:1px solid var(--line-strong);
+  }
+  .ref-table td{ padding:12px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-soft); }
+  .ref-table td:first-child, .ref-table th:first-child{ padding-left:0; }
+  .ref-table tr:last-child td{ border-bottom:none; }
+  .ref-table code{ font-family:var(--mono); font-size:12.5px; background:var(--surface-2); padding:2px 6px; border-radius:4px; color:var(--ink); }
+  .table-frame{ border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:6px 14px; overflow-x:auto; }
+
+  /* ---------- pattern notes ---------- */
+  .pattern-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:640px){ .pattern-grid{ grid-template-columns:1fr; } }
+  .pattern-card{ border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:16px 18px; }
+  .pattern-card h3{ font-size:14px; margin-bottom:6px; display:flex; align-items:center; gap:8px; }
+  .pattern-card h3 .dot{ width:7px; height:7px; border-radius:50%; background:var(--accent); flex:none; }
+  .pattern-card p{ font-size:13.5px; color:var(--ink-soft); }
+
+  footer{ padding:36px 0 0; color:var(--ink-faint); font-size:12.5px; }
+</style>
+
+<div class="topnav">
+  <div class="topnav-inner">
+    <span class="topnav-brand">🧩 build-xxx 가이드</span>
+    <div class="topnav-links">
+      <a href="#overview">개요</a>
+      <a href="#flow">흐름도</a>
+      <a href="#plan-group">기획 계열</a>
+      <a href="#build-group">구현 계열</a>
+      <a href="#reference">빠른 참조</a>
+      <a href="#patterns">공통 패턴</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="hero" id="overview">
+    <div class="eyebrow"><span class="rule"></span>ClaudeSkills 저장소 · 사용 가이드</div>
+    <h1 class="title">build-xxx 스킬, 언제 무엇을 부르나</h1>
+    <p class="subtitle">이 저장소의 build-* 스킬 12종은 두 개의 독립된 파이프라인을 이룬다 — <b>기획 계열</b>(사업기획서·제안서·서비스 기획서)과 <b>구현 계열</b>(스펙 → 디자인 시안 → Flutter 코드 → 배포). 각 파이프라인은 시작 지점에서 <code>pipeline:start-project</code> 게이트를 공유한다.</p>
+    <div class="schematic" aria-hidden="true" id="schematic"></div>
+  </header>
+
+  <section>
+    <div class="pipeline-intro">
+      <div class="box">
+        <span class="tag plan">📋 기획 계열</span>
+        <p>사업/서비스 아이디어를 문서로 구체화한다. 산출물은 전부 <code>.md</code>(+선택적 <code>.html</code> 보고서), 코드는 만들지 않는다.</p>
+        <div class="chain">business-plan/proposal → report · service-plan ↔ ideate</div>
+      </div>
+      <div class="box">
+        <span class="tag build">🏗️ 구현 계열</span>
+        <p>스펙을 화면 디자인과 Flutter 코드로 구현하고 배포까지 이어간다. context 스펙이 유일한 진실 공급원이다.</p>
+        <div class="chain">context → (design) → sync → impl → deploy</div>
+      </div>
+    </div>
+
+    <div class="gate-card">
+      <div class="icon">🚪</div>
+      <div>
+        <h3><code>pipeline:start-project</code> — 모든 진입 스킬의 공통 게이트</h3>
+        <p>워크스페이스에 프로젝트 폴더(<code>&lt;name&gt;-plan/-context/-design/-business</code> 또는 <code>pipeline/</code>)가 하나도 없으면, 6개 진입 스킬(build-service-plan · build-business-plan · build-screen-sketcher · build-screen-design · build-context · build-impl) 모두 이 게이트에 먼저 위임한다. 정렬 인터뷰 → <code>concept-brief.md</code> 저작 → 프로젝트명 확정 → <code>workspace/&lt;name&gt;/</code> + pipeline 구축 후 원래 스킬로 복귀한다. 이미 프로젝트가 있으면 아무 영향 없이 통과한다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow">
+    <div class="section-head">
+      <h2 class="section-title">두 파이프라인의 흐름</h2>
+      <span class="section-note">점선 = 선택적 연결, 실선 = 기본 흐름</span>
+    </div>
+    <div class="diagram-frame">
+<pre class="mermaid">
+flowchart TD
+    SP["🚪 pipeline:start-project\n(공통 게이트)"]
+
+    subgraph PLAN["📋 기획 계열"]
+        direction TB
+        BSVP["build-service-plan / -ideate"]
+        BBIZ["build-business-plan"]
+        BPROP["build-business-proposal"]
+        BREP["build-business-report"]
+        BBIZ --> BREP
+        BPROP --> BREP
+    end
+
+    subgraph IMPL["🏗️ 구현 계열"]
+        direction TB
+        BCTX["build-context"]
+        BSK["build-screen-sketcher\n(선택)"]
+        BDS["build-screen-design\n(선택)"]
+        BOV["build-screen-overview"]
+        BBA["build-brand-asset"]
+        SDR["sync-design-resources"]
+        BIMP["build-impl"]
+        BDEP["build-deploy"]
+        BCTX -.-> BSK -.-> BDS
+        BCTX --> BDS
+        BDS -.-> BOV
+        BDS -.-> BBA
+        BDS --> SDR --> BIMP --> BDEP
+    end
+
+    SP --> PLAN
+    SP --> IMPL
+    BSVP -. "기획서를 입력문서로\n(선택)" .-> BCTX
+</pre>
+    </div>
+  </section>
+
+  <section id="plan-group">
+    <div class="section-head">
+      <h2 class="section-title">📋 기획 계열</h2>
+      <span class="section-note">사업/서비스 기획 문서 저작 — 5개 스킬</span>
+    </div>
+    <p class="lede">business-* 9워커는 build-business-plan·proposal이 완전히 공유하고, service-* 7워커는 build-service-plan·ideate가 공유한다. 각 계열 안에서는 모드/트리거만 다르다.</p>
+    <details class="group" id="group-plan">
+      <summary>
+        <div class="summary-left"><h3>기획 계열 스킬 펼쳐보기</h3><span class="count">5개</span></div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      </summary>
+      <div class="group-body" id="cards-plan"></div>
+    </details>
+  </section>
+
+  <section id="build-group">
+    <div class="section-head">
+      <h2 class="section-title">🏗️ 구현 계열</h2>
+      <span class="section-note">스펙 → 디자인 → 코드 → 배포 — 7개 스킬</span>
+    </div>
+    <p class="lede">build-context가 유일한 스펙 진실 공급원이다. build-screen-sketcher/design/overview/brand-asset은 design 카테고리의 opt-in 중간 단계, build-impl·build-deploy가 실제 코드·배포를 만든다.</p>
+    <details class="group" id="group-build">
+      <summary>
+        <div class="summary-left"><h3>구현 계열 스킬 펼쳐보기</h3><span class="count">7개</span></div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      </summary>
+      <div class="group-body" id="cards-build"></div>
+    </details>
+  </section>
+
+  <section id="reference">
+    <div class="section-head">
+      <h2 class="section-title">빠른 참조 — 지금 뭘 써야 하나</h2>
+    </div>
+    <div class="table-frame">
+      <table class="ref-table">
+        <thead><tr><th>지금 상황</th><th>쓸 스킬</th><th>비고</th></tr></thead>
+        <tbody id="ref-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="patterns">
+    <div class="section-head"><h2 class="section-title">공통 패턴</h2></div>
+    <div class="pattern-grid" id="pattern-cards"></div>
+  </section>
+
+  <footer>ClaudeSkills 저장소 내부 가이드 · build-* 스킬 12종 + 공통 게이트 1종 기준</footer>
+</div>
+
+<script>
+const PLAN_SKILLS = [
+  {
+    name: "plan-business:build-business-plan", tag:"plan",
+    trigger: "\"사업기획해줘\", \"사업기획 시작\", /build-business-plan",
+    input: "사업 테마 문장 + 핵심질문 6~8개(의사결정자·목적·BEP기간·강점·예산·인력)",
+    output: "&lt;project&gt;-business/businessplan/&lt;theme&gt;.md",
+    steps: [
+      ["", "부트스트랩 게이트 → 인테이크 → 킥오프", true],
+      ["", "business-planner(haiku) 단독 — 과제분해+가치제안"],
+      ["", "analyst · researcher · data-analyst · feasibility 4-way 병렬"],
+      ["", "execution-planner 단독 — 마일스톤+재무+실행계획 한번에"],
+      ["", "stakeholder → 브리핑 → writer → reviewer", true],
+      ["", "최종 통합(SECTION:10_final) + 선택적 report 렌더"],
+    ],
+    workers: [["business-planner","seq"],["business-analyst","par"],["business-researcher","par"],["business-data-analyst","par"],["business-feasibility","par"],["business-execution-planner","seq"],["business-stakeholder","seq"],["business-writer","seq"],["business-reviewer","seq"]],
+    prev: ["pipeline:start-project"], next: ["build-business-report"],
+  },
+  {
+    name: "plan-business:build-business-proposal", tag:"plan",
+    trigger: "\"제안서 작성\", \"제안서 시작\", /build-business-proposal",
+    input: "&lt;고객사&gt;·&lt;RFP 주제&gt; + 핵심질문 6~8개(의사결정자·납기예산·RFP요구사항·차별화·계약유형·배점기준)",
+    output: "&lt;project&gt;-business/proposal/&lt;customer&gt;_&lt;rfp&gt;.md",
+    steps: [
+      ["", "(선택) --context-dir로 자사 서비스 컨텍스트 요약 인지"],
+      ["", "business-planner(haiku) — RFP 요구사항 구조화"],
+      ["", "analyst·researcher·data-analyst·feasibility 4-way 병렬 — 3컬럼 매핑표 핵심"],
+      ["", "execution-planner — Phase구조+견적+축약실행계획"],
+      ["", "stakeholder(발주처 평가위원 페르소나) → writer → reviewer(RFP 정합성 포함)", true],
+      ["", "최종 통합 + 선택적 report 렌더"],
+    ],
+    workers: [["business-planner","seq"],["business-analyst","par"],["business-researcher","par"],["business-data-analyst","par"],["business-feasibility","par"],["business-execution-planner","seq"],["business-stakeholder","seq"],["business-writer","seq"],["business-reviewer","seq"]],
+    prev: ["pipeline:start-project"], next: ["build-business-report"],
+    note: "business-plan과 9워커 완전 공유, 모드 컨텍스트만 다름",
+  },
+  {
+    name: "plan-business:build-business-report", tag:"plan",
+    trigger: "\"보고서 변환\", \"md를 보고서로\", \"제안서 html로\"",
+    input: ".md 산출물 경로(없으면 최근 수정본 후보 제시) — SECTION:10_final 필수",
+    output: "{md 폴더}/{basename}.html (3분할 탭: 한눈에보기·세부보고서·작업기록)",
+    steps: [
+      ["", "입력 .md 해소 + 구조 파싱(1행 제목 + &lt;details&gt; 경계)"],
+      ["", "요약 재료 합성 — 판정·KPI·로드맵·리스크·5축점수를 새로 조립"],
+      ["", "reference/_report_layout.html 골격에 FILL 채움"],
+      ["", "같은 폴더·같은 basename에 .html Write(자동 커밋 안 함)"],
+    ],
+    workers: [],
+    prev: ["build-business-plan","build-business-proposal"], next: [],
+    note: "워커 에이전트 없음 — 메인이 직접 저작하는 다운스트림 렌더러",
+  },
+  {
+    name: "plan-service:build-service-plan", tag:"plan",
+    trigger: "\"기획서 만들어줘\", \"기능 추가해줘\", \"ideate 반영해줘\", /build-service-plan",
+    input: "사업기획서 경로(bootstrap) | ideate 경로(reflect) | 자연어 요청(change)",
+    output: "&lt;project&gt;-plan/screen/**, foundation/**, ia.md, service_context.md",
+    steps: [
+      ["", "모드 판별: reflect(ideate 경로) / bootstrap(기획서) / change(그 외)"],
+      ["", "작성 강도 판별: trivial(직접Edit) / light(인라인분석) / heavy(전체팬아웃)"],
+      ["", "strategy(1회) → ux-researcher→designer(순차) → growth+ops(병렬) 3라운드", true],
+      ["", "foundation seed 저작(하드 순서) → feature 병렬 저작 → shell → ia"],
+      ["", "service-consistency-qa 검증 → 반영확인", true],
+    ],
+    workers: [["service-strategy-planner","seq"],["service-ux-researcher","seq"],["service-ux-designer","seq"],["service-growth-planner","par"],["service-ops-planner","par"],["service-writer","seq"],["service-consistency-qa","seq"]],
+    prev: ["pipeline:start-project"], next: ["build-context"],
+    note: "bootstrap/change/reflect 3모드 겸용",
+  },
+  {
+    name: "plan-service:build-service-ideate", tag:"plan",
+    trigger: "\"뭐 추가하면 좋을까\", \"아이디어 줘\", /build-service-ideate",
+    input: "기획서 경로 또는 service-slug + 집중영역(선택)",
+    output: "&lt;project&gt;-plan/ideate/{날짜}-{집중영역}/&lt;집중영역&gt;.md",
+    steps: [
+      ["", "서비스 기본정보 인테이크 → 브리핑 작성"],
+      ["", "5개 service-* 워커 단일 메시지 동시 호출(서로 안 보고 독립 제안)", true],
+      ["", "크로스 시너지 분석 + Impact×Effort 우선순위(P1/P2/P3, TOP3)"],
+      ["", "반영/보류 확인 — 반영 시 writer+qa로 즉시 기획서에 push", true],
+    ],
+    workers: [["service-strategy-planner","par"],["service-ux-researcher","par"],["service-ux-designer","par"],["service-growth-planner","par"],["service-ops-planner","par"]],
+    prev: ["build-service-plan"], next: ["build-service-plan (reflect)"],
+    note: "5워커는 build-service-plan과 완전 공유, reflect로 상호 전환",
+  },
+];
+
+const BUILD_SKILLS = [
+  {
+    name: "context:build-context", tag:"build",
+    trigger: "\"스펙 만들어줘\", \"build spec\", \"이 화면에 추가\"",
+    input: "--context-dir 필수 + (bootstrap)--requirements-dir/--legacy-dir 또는 (change)--change",
+    output: "&lt;context-dir&gt;/{backend,frontend}/**.md — 코드는 만들지 않음",
+    steps: [
+      ["", "모드 감지(bootstrap/change) + 정렬 인터뷰(bootstrap만)", true],
+      ["", "input-analyst — 입력 분석+디스패치 플랜(휘발성, 파일 미생성)"],
+      ["", "확정 게이트(범위/우선순위/타겟)", true],
+      ["", "ia-writer(타겟별) → db-writer(area배치) → policy-api-writer(target별, API먼저) → screen-writer(flow별)"],
+      ["", "consistency-qa 검증(PASS/FAIL, FAIL시 1회 자체수정)", true],
+      ["", "change 모드: 영향 축만 표적 갱신, 마이크로체인지는 워커 없이 직접 Edit"],
+    ],
+    workers: [["context-input-analyst","seq"],["context-ia-writer","seq"],["context-db-writer","seq"],["context-policy-api-writer","seq"],["context-screen-writer","seq"],["context-consistency-qa","seq"]],
+    prev: ["pipeline:start-project","plan-service:build-service-plan(선택)"], next: ["build-screen-sketcher","build-screen-design","build-impl"],
+    note: "구현 계열의 유일한 스펙 진실 공급원",
+  },
+  {
+    name: "design:build-screen-sketcher", tag:"build",
+    trigger: "\"스케치 뽑아줘\", \"구도 스케치 먼저 보여줘\", \"와이어프레임 만들어줘\"",
+    input: "--source(context 또는 plan-service dir) + 스케치 방향 수(기본 3)",
+    output: "&lt;design&gt;/screen/&lt;target&gt;/&lt;flow&gt;/_sketches/&lt;NN-name&gt;/direction-{A,B,C}.html",
+    steps: [
+      ["", "화면 스캔 + 큐 구성"],
+      ["", "확정 게이트(방향 수·폼팩터·기존 스케치 재사용여부)", true],
+      ["", "screen-sketcher를 화면마다 직렬 호출, 방향마다 hint 다르게 — design-resources 무참조"],
+      ["", "생성만 하고 종료(선택은 사람 또는 build-screen-design 몫)"],
+    ],
+    workers: [["screen-sketcher","seq"]],
+    prev: ["build-context"], next: ["build-screen-design(참고만)"],
+    note: "opt-in 프리뷰 — build-screen-design의 필수 전제조건 아님",
+  },
+  {
+    name: "design:build-screen-design", tag:"build",
+    trigger: "\"최종 화면 뽑아줘\", \"목업 만들어줘\", \"build design\"",
+    input: "--source 필수, design_root 없으면 init-project-design 자동 위임",
+    output: "&lt;design&gt;/screen/**.html + image/{logo,graphic}/, icon/, font/, concept/, component/, layout/, moment/",
+    steps: [
+      ["", "소스 판별 + 디자인기반 확인/init 위임 + 컨셉·메인컬러 해소"],
+      ["", "component-analyst로 컴포넌트 후보 선추출(화면별 병렬) → 의미병합(1회)"],
+      ["", "확정 게이트(컨셉/아키타입/폼팩터/사진조달/레퍼런스리서치)", true],
+      ["", "resource-designer로 component/layout/moment 선제작(병렬)"],
+      ["", "screen-designer로 화면별 최종 HTML 렌더(기본 병렬, 평면형 컨셉만 직렬)"],
+      ["", "사후 재사용 회수 + 스펙 '## 디자인 출처' 승격", true],
+    ],
+    workers: [["component-analyst","par"],["resource-designer","par"],["screen-designer","par"],["asset-fetcher","seq"],["design-reference-researcher","seq"]],
+    prev: ["build-context","build-screen-sketcher(선택)","init-project-design(자동)"], next: ["build-brand-asset","build-screen-overview","sync-design-resources"],
+    note: "build-context ↔ build-impl 사이 opt-in 브리지",
+  },
+  {
+    name: "design:build-screen-overview", tag:"build",
+    trigger: "\"리뷰 만들어줘\", \"build overview\", \"프로토타입 만들어줘\"",
+    input: "완성된 최종화면(NN-name.html) 또는 스케치(_sketches/)가 이미 존재해야 함",
+    output: "&lt;design&gt;/screen/&lt;target&gt;/_review/{wireframe-flow,prototype,index}.html",
+    steps: [
+      ["", "화면 인벤토리 스캔 + 스타일 전략 확정(completed=컨셉계승 / sketch=중립팔레트)"],
+      ["", "wireframe-flow.html(통일 플로우 보드) 저작"],
+      ["", "prototype.html(탭전환·push/back·모달 JS 하네스) 저작"],
+      ["", "index.html(세그먼트 토글 뷰어) 저작"],
+    ],
+    workers: [],
+    prev: ["build-screen-design"], next: [],
+    note: "워커 없음, 화면을 다시 그리지 않고 재조립만 — 시각화 전용",
+  },
+  {
+    name: "design:build-brand-asset", tag:"build",
+    trigger: "\"로고 만들어줘\", \"로고 고도화\", \"마스코트 만들어줘\", \"일러스트 만들어줘\"",
+    input: "--context-dir 필수, 유형(로고/마스코트/일러스트) 다중선택 + 방향 수",
+    output: "image/{logo,mascot,illustration}/** (더미 로고와 같은 자리 덮어씀)",
+    steps: [
+      ["", "세트/방향 결정 → 확정 게이트(브리프+덮어쓰기 경고)", true],
+      ["", "방향 N개면: 오케스트레이터가 방향 구상 → brand-asset-designer 병렬 호출(draft)"],
+      ["", "방향 검토 체크포인트 → 확정본 병렬 호출(final)", true],
+      ["", "시각 검증 게이트 — 오케스트레이터가 직접 렌더+Read로 독립 검증(워커 자기보고 불신)", true],
+    ],
+    workers: [["brand-asset-designer","par"]],
+    prev: ["build-screen-design"], next: [],
+    note: "더미 로고 → 실물 고도화, build-screen-design의 순수 다운스트림",
+  },
+  {
+    name: "dev-flutter:build-impl", tag:"build",
+    trigger: "\"이 화면 만들어줘\", \"구현해줘\", \"build impl\"",
+    input: "context 스펙 1장(경로 또는 화면명) 필수 — 없으면 /build-context 안내 후 중단",
+    output: "lib/{domain,data,core,screen}/**, lib/main.dart, lib/app/**",
+    steps: [
+      ["", "spec 종류 감지 + 라우팅(screen/runtime/api/db 4갈래, api·db는 미구현 확장점)"],
+      ["", "프로젝트 부트스트랩 게이트(부재 시 create-flutter-project→init-screen-arch→init-core-logging)", true],
+      ["", "spec 파싱 → PM 분해(area/concern 단위 작업 큐) → 확정 체크포인트", true],
+      ["", "domain-composer(area별) + core-composer(concern별) 병렬 → data-composer(core 후행)"],
+      ["", "DS 컴포넌트 선행(필요시) → 화면은 add-screen-from-figma/mockup에 위임(병렬 가능)"],
+      ["", "build_runner + flutter analyze + trace(spec에 '## 의존 UseCase' append)"],
+    ],
+    workers: [["flutter-domain-composer","par"],["flutter-core-composer","par"],["flutter-data-composer","par"],["flutter-app-composer","seq"],["add-screen-from-figma/mockup","par"]],
+    prev: ["build-context","sync-design-resources"], next: ["dev-deploy:build-deploy"],
+    note: "context 스펙 종류 감지 후 맞는 composer 세트를 순차 호출하는 오케스트레이터",
+  },
+  {
+    name: "dev-deploy:build-deploy", tag:"build",
+    trigger: "\"배포해줘\", \"테스트플라이트 올려줘\", \"firebase 배포\"",
+    input: "init-deploy 스캐폴딩 선행 필수 — 부재 시 안내 후 중단",
+    output: "*.aab/*.ipa + Play internal/closed 트랙 또는 TestFlight 또는 Firebase App Distribution 업로드",
+    steps: [
+      ["", "대상 프로젝트 해소 + init-deploy 선행 게이트", true],
+      ["", "flavor·destination·트랙 선택 → 자격증명 precheck(값은 안 읽고 존재만 확인)", true],
+      ["", "버전 해소 → 확정 게이트(승인 없으면 중단)", true],
+      ["", "deploy-android + deploy-ios 단일 메시지 병렬 호출(destination=both는 워커 내부 순차)"],
+    ],
+    workers: [["deploy-android","par"],["deploy-ios","par"]],
+    prev: ["dev-deploy:init-deploy","dev-flutter:build-impl"], next: ["dev-git:git-release-note(선택)"],
+    note: "build-impl의 오케스트레이터 패턴을 답습, 프로덕션 심사 제출은 범위 밖",
+  },
+];
+
+const REF_ROWS = [
+  ["자사 신규사업/확장을 내부 의사결정자에게 설득해야 한다", "<code>build-business-plan</code>", "내부용 — 고객사 대상이면 proposal"],
+  ["특정 고객사 RFP에 응해 제안서를 내야 한다", "<code>build-business-proposal</code>", "business-plan과 9워커 공유"],
+  [".md 기획서/제안서를 보고용 HTML로 바꿔야 한다", "<code>build-business-report</code>", "SECTION:10_final 완결 후"],
+  ["서비스 전체를 화면 단위로 처음부터 기획해야 한다", "<code>build-service-plan</code>(bootstrap)", "사업기획서를 입력으로"],
+  ["이미 있는 기획서에 기능 하나만 추가하고 싶다", "<code>build-service-plan</code>(change)", "자연어 요청만으로 가능"],
+  ["다음에 뭘 더 넣으면 좋을지 아이디어가 필요하다", "<code>build-service-ideate</code>", "5워커 독립 발산, 나중에 reflect로 흡수 가능"],
+  ["기획서/요구문서/기존코드를 구현 스펙(.md)으로 바꿔야 한다", "<code>build-context</code>", "구현 계열의 유일한 진입점"],
+  ["화면 구도부터 비교해보고 싶다(정식 디자인 전)", "<code>build-screen-sketcher</code>", "opt-in, 생략 가능"],
+  ["Figma 없이 정식 화면 시안(HTML)을 뽑아야 한다", "<code>build-screen-design</code>", "부재 시 init-project-design 자동 선행"],
+  ["앱 전체 화면을 한눈에 조망/프로토타입으로 보고 싶다", "<code>build-screen-overview</code>", "기존 화면 재조립만, 신규 저작 없음"],
+  ["더미 로고를 실제 브랜드 자산으로 완성하고 싶다", "<code>build-brand-asset</code>", "build-screen-design 다운스트림"],
+  ["스펙이 준비됐고 Flutter 코드를 생성해야 한다", "<code>build-impl</code>", "context 스펙 필수, 부재 시 중단"],
+  ["빌드된 앱을 스토어/Firebase에 올려야 한다", "<code>build-deploy</code>", "init-deploy 스캐폴딩 선행 필수"],
+  ["대상 프로젝트 폴더 자체가 아직 없다", "<code>pipeline:start-project</code>", "위 진입 스킬들이 자동 위임하므로 직접 부를 일은 드묾"],
+];
+
+const PATTERNS = [
+  ["게이트 · 체크포인트", "각 스킬은 STEP 중간에 AskUserQuestion으로 확정받는 지점을 명시적으로 둔다. 확정 전에는 다음 STEP으로 진행하지 않는다 — 계획을 이미 정해진 것처럼 밀어붙이지 않는다는 원칙."],
+  ["오케스트레이터 · 워커 분리", "build-* 스킬 자신은 코드/문서를 직접 쓰지 않고 워커 에이전트에 위임하거나(대부분), 표적 Edit만 수행한다(마이크로체인지·타겟팅 리팩터). 산출물 저작 권한은 보통 워커 1종에 집중된다(예: service-writer, context-*-writer)."],
+  ["멱등성", "init-project-design, init-deploy, init-screen-arch 같은 init-* 계열은 재실행해도 기존 것을 덮어쓰지 않고 빠진 항목만 채운다 — --force 없이는 안전하게 여러 번 불러도 된다."],
+  ["사후 정합 옵션", "build-context의 change 모드, build-screen-design의 --reconcile처럼 먼저 진행하고 나중에 스펙과 맞추는 경로가 있다 — 순서를 엄격히 지키지 않아도 커밋 시점에 정합을 되돌릴 수 있다."],
+];
+
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+
+function renderCard(s){
+  const card = el('div','card');
+
+  const top = el('div','card-top');
+  const left = el('div');
+  left.appendChild(el('div','card-name', s.name));
+  top.appendChild(left);
+  const tags = el('div','card-tags');
+  tags.appendChild(el('span', 'tag ' + s.tag, s.tag==='plan' ? '📋 기획' : '🏗️ 구현'));
+  if(s.note) tags.appendChild(el('span','tag optin', s.note));
+  top.appendChild(tags);
+  card.appendChild(top);
+
+  card.appendChild(el('div','card-trigger', '<b>트리거</b> · ' + s.trigger));
+
+  const grid = el('div','card-grid');
+  const f1 = el('div','card-field'); f1.appendChild(el('label',null,'입력 / 전제조건')); f1.appendChild(el('div','val', s.input));
+  const f2 = el('div','card-field'); f2.appendChild(el('label',null,'산출물')); f2.appendChild(el('div','val', '<code>'+s.output+'</code>'));
+  grid.appendChild(f1); grid.appendChild(f2);
+  card.appendChild(grid);
+
+  if(s.steps && s.steps.length){
+    const st = el('div','steps');
+    st.appendChild(el('label',null,'핵심 흐름'));
+    const ol = el('ol');
+    s.steps.forEach((row,i)=>{
+      const [,text,isGate] = row;
+      const li = el('li', isGate ? 'is-gate' : null);
+      li.appendChild(el('span','n', String(i+1)));
+      li.appendChild(el('span',null, text + (isGate ? ' <span class="tag gate" style="margin-left:6px;">게이트</span>' : '')));
+      ol.appendChild(li);
+    });
+    st.appendChild(ol);
+    card.appendChild(st);
+  }
+
+  if(s.workers && s.workers.length){
+    const w = el('div','workers');
+    s.workers.forEach(([name,mode])=>{
+      w.appendChild(el('span','worker-chip'+(mode==='seq'?' seq':''), name + (mode==='par' ? ' · 병렬' : ' · 순차')));
+    });
+    card.appendChild(w);
+  }
+
+  const flow = el('div','card-flow');
+  if(s.prev && s.prev.length){
+    flow.appendChild(el('span',null,'←'));
+    s.prev.forEach(p=> flow.appendChild(el('span','flow-badge', p)));
+  }
+  if(s.next && s.next.length){
+    if(s.prev && s.prev.length) flow.appendChild(el('span','flow-arrow','·'));
+    flow.appendChild(el('span',null,'→'));
+    s.next.forEach(n=> flow.appendChild(el('span','flow-badge', n)));
+  }
+  if(flow.children.length) card.appendChild(flow);
+
+  return card;
+}
+
+document.getElementById('cards-plan').append(...PLAN_SKILLS.map(renderCard));
+document.getElementById('cards-build').append(...BUILD_SKILLS.map(renderCard));
+
+const refBody = document.getElementById('ref-rows');
+REF_ROWS.forEach(([sit,skill,note])=>{
+  const tr = el('tr');
+  tr.appendChild(el('td',null,sit));
+  tr.appendChild(el('td',null,skill));
+  tr.appendChild(el('td',null,note));
+  refBody.appendChild(tr);
+});
+
+const patWrap = document.getElementById('pattern-cards');
+PATTERNS.forEach(([title,body])=>{
+  const c = el('div','pattern-card');
+  c.appendChild(el('h3',null,'<span class="dot"></span>'+title));
+  c.appendChild(el('p',null,body));
+  patWrap.appendChild(c);
+});
+
+// decorative schematic ticks in the header
+const sch = document.getElementById('schematic');
+for(let i=0;i<28;i++){
+  if(i % 4 === 0){ sch.appendChild(el('div','node')); }
+  else { sch.appendChild(el('i')); }
+}
+</script>

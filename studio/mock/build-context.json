@@ -1,0 +1,455 @@
+{
+ "note": "연습 모드 녹화본. make_mock.py 가 만든다.",
+ "turns": [
+  [
+   {
+    "type": "system",
+    "subtype": "init",
+    "session_id": "mock-session"
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "기획서를 읽고 스펙 작업 계획을 세우고 있어요."
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:context-input-analyst",
+        "description": "기획서 분석과 작업 계획"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Read",
+       "input": {
+        "file_path": "<slug>-plan/ia.md"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-context/_meta/dispatch.md",
+        "content": "# 작업 계획\n\n(연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "기획서를 분석해서 작업 계획을 `<slug>-context/_meta/dispatch.md`에 저장했어요.\n\n**대상**: 사용자 앱(app)\n**영역 5개**: account, run, record, safety, notification\n**흐름 7개, 화면 21개**\n**비동기 작업 후보 2개**: 러닝 리마인드 알림, 미확인 기록 자동 마감\n\n**정해야 할 결정**\n1. 로그인 방식: 휴대폰 본인 인증 + 카카오 로그인을 추천해요.\n2. 위치 정보 보관 기간: 약속이 끝나고 30일 뒤 삭제를 추천해요.\n\n이 범위로 스펙을 작성할까요?\n\n[[MINUET-WAIT:SCOPE]]"
+      }
+     ]
+    }
+   },
+   {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "total_cost_usd": 0.38,
+    "result": "기획서를 분석해서 작업 계획을 `<slug>-context/_meta/dispatch.md`에 저장했어요.\n\n**대상**: 사용자 앱(app)\n**영역 5개**: account, run, record, safety, notification\n**흐름 7개, 화면 21개**\n**비동기 작업 후보 2개**: 러닝 리마인드 알림, 미확인 기록 자동 마감\n\n**정해야 할 결정**\n1. 로그인 방식: 휴대폰 본인 인증 + 카카오 로그인을 추천해요.\n2. 위치 정보 보관 기간: 약속이 끝나고 30일 뒤 삭제를 추천해요.\n\n이 범위로 스펙을 작성할까요?\n\n[[MINUET-WAIT:SCOPE]]"
+   }
+  ],
+  [
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "정보 구조 담당과 데이터베이스 담당이 동시에 쓰고 있어요."
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:context-ia-writer",
+        "description": "app 정보 구조"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:context-db-writer",
+        "description": "전 영역 데이터"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-context/frontend/app/ia.md",
+        "content": "# app 정보 구조\n\n(연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-context/frontend/app/runtime.md",
+        "content": "# app 런타임\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-context/backend/db/account.md",
+        "content": "# account 데이터\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-context/backend/db/run.md",
+        "content": "# run 데이터\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-context/backend/db/record.md",
+        "content": "# record 데이터\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:context-policy-api-writer",
+        "description": "app API와 정책"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-context/backend/api/app/account.md",
+        "content": "# app account API\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-context/backend/policy/account.md",
+        "content": "# account 서버 정책\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-context/backend/api/app/run.md",
+        "content": "# app run API\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-context/backend/policy/run.md",
+        "content": "# run 서버 정책\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-context/backend/api/app/record.md",
+        "content": "# app record API\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-context/backend/policy/record.md",
+        "content": "# record 서버 정책\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "화면 담당이 흐름마다 동시에 쓰고, 잡 담당이 비동기 작업을 쓰고 있어요."
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:context-screen-writer",
+        "description": "find-run 흐름 화면"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:context-job-writer",
+        "description": "run 영역 잡"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-context/frontend/app/screen/find-run/01-run-list.md",
+        "content": "# 01 약속 목록\n\n## 디자인 출처\n없음\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-context/backend/job/run/run.remind-job.md",
+        "content": "# run.remind-job\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:context-consistency-qa",
+        "description": "정합성 검증"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-context/_qa/report.md",
+        "content": "# 검증 결과: PASS\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "스펙을 모두 만들었고 검증도 통과했어요.\n\n- 정보 구조·런타임: `<slug>-context/frontend/app/`\n- 데이터·API·정책: `<slug>-context/backend/`\n- 화면 스펙: `<slug>-context/frontend/app/screen/`\n- 검증: PASS\n\n다음 단계로 '화면 시안 만들기'나 앱·서버 코드 만들기를 쓸 수 있어요.\n\n[[MINUET-WAIT:DONE]]"
+      }
+     ]
+    }
+   },
+   {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "total_cost_usd": 2.41,
+    "result": "스펙을 모두 만들었고 검증도 통과했어요.\n\n- 정보 구조·런타임: `<slug>-context/frontend/app/`\n- 데이터·API·정책: `<slug>-context/backend/`\n- 화면 스펙: `<slug>-context/frontend/app/screen/`\n- 검증: PASS\n\n다음 단계로 '화면 시안 만들기'나 앱·서버 코드 만들기를 쓸 수 있어요.\n\n[[MINUET-WAIT:DONE]]"
+   }
+  ]
+ ]
+}

@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>minuet 안내판</title>
+<style>
+/* ── 토큰: 바톤 스튜디오 기준, 메인 컬러만 라인 그린 ── */
+:root{
+  /* LINE Gray (LDSM Color Guide) */
+  --bg:#f5f5f5; --surface:#ffffff; --surface-muted:#f5f5f5;
+  --ink:#111111; --ink-2:#555555; --ink-3:#616161; --ink-4:#949494;
+  --line:#efefef; --line-hi:#dfdfdf;
+  --accent:#10ab7d;          /* 라인 그린: 면 채우기 전용 */
+  --accent-hover:#079171;
+  --accent-ink:#10ab7d;      /* 초록 글자·아이콘도 green 팔레트 하나로 쓴다 */
+  --on-accent:#ffffff;       /* green-600 버튼은 흰 글자(LDSM Box Button) */
+  --accent-soft:#edfaf6; --accent-line:#b9e9d2;
+  --warn-soft:#fff6e5; --warn-ink:#8a5a00; --warn-line:#ffd98a;
+  --shadow-sm:0 1px 3px rgba(25,31,40,.08),0 1px 2px -1px rgba(25,31,40,.08);
+  --shadow-md:0 8px 24px rgba(25,31,40,.08);
+  --r-xs:6px; --r-btn:6px; --r-btn-sm:5px; --r-sm:8px; --r-md:12px; --r-lg:16px;
+  --fs-xs:12px; --fs-s:13px; --fs-sm:14px; --fs-m:14px; --fs-l:16px; --fs-xl:19px; --fs-2xl:24px; --fs-hero:34px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --side-w:232px; --head-h:60px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111111; --surface:#1f1f1f; --surface-muted:#2a2a2a;
+    --ink:#ffffff; --ink-2:#c8c8c8; --ink-3:#b7b7b7; --ink-4:#777777;
+    --line:#2a2a2a; --line-hi:#3f3f3f;
+    --accent:#10ab7d; --accent-hover:#42c593; --accent-ink:#10ab7d; --on-accent:#ffffff;
+    --accent-soft:#0a2b24; --accent-line:#00745f;
+    --warn-soft:#33270d; --warn-ink:#ffcf70; --warn-line:#5c4718;
+    --shadow-sm:0 1px 3px rgba(0,0,0,.4); --shadow-md:0 8px 24px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111111; --surface:#1f1f1f; --surface-muted:#2a2a2a;
+  --ink:#ffffff; --ink-2:#c8c8c8; --ink-3:#b7b7b7; --ink-4:#777777;
+  --line:#2a2a2a; --line-hi:#3f3f3f;
+  --accent:#10ab7d; --accent-hover:#42c593; --accent-ink:#10ab7d; --on-accent:#ffffff;
+  --accent-soft:#0a2b24; --accent-line:#00745f;
+  --warn-soft:#33270d; --warn-ink:#ffcf70; --warn-line:#5c4718;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.4); --shadow-md:0 8px 24px rgba(0,0,0,.45);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 var(--fs-m)/1.65 var(--font);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+code,.mono{font-family:var(--mono);font-size:.88em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── 머리 ── */
+.head{position:sticky;top:0;z-index:30;height:var(--head-h);display:flex;align-items:center;gap:16px;padding:0 20px;
+  background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:var(--fs-l);white-space:nowrap}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:var(--on-accent)}
+.brand small{font-weight:500;color:var(--ink-3);font-size:var(--fs-s)}
+.search{position:relative;flex:1;max-width:460px;margin-left:auto}
+.search input{width:100%;height:40px;border:1px solid var(--line-hi);border-radius:var(--r-md);background:var(--surface);color:var(--ink);
+  padding:0 14px 0 38px;font:400 var(--fs-m) var(--font)}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search svg{position:absolute;left:12px;top:11px;color:var(--ink-4)}
+.search-pop{position:absolute;top:46px;left:0;right:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);
+  box-shadow:var(--shadow-md);max-height:60vh;overflow:auto;display:none;padding:6px}
+.search-pop.on{display:block}
+.search-pop a{display:block;padding:10px 12px;border-radius:var(--r-sm)}
+.search-pop a:hover,.search-pop a.sel{background:var(--surface-muted)}
+.search-pop .t{font-weight:600}
+.search-pop .d{font-size:var(--fs-s);color:var(--ink-3)}
+.search-pop .empty{padding:14px;color:var(--ink-3);font-size:var(--fs-s)}
+.theme-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);display:grid;place-items:center;color:var(--ink-2);flex-shrink:0}
+
+/* ── 레이아웃 ── */
+.shell{display:flex;min-height:calc(100vh - var(--head-h))}
+.side{width:var(--side-w);flex-shrink:0;border-right:1px solid var(--line);background:var(--surface);padding:20px 12px;position:sticky;top:var(--head-h);height:calc(100vh - var(--head-h));overflow:auto}
+.side a{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;margin-bottom:2px;border-radius:var(--r-sm);color:var(--ink-2);font-size:var(--fs-sm);font-weight:500}
+.side a:hover{background:var(--surface-muted);color:var(--ink)}
+.side a.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.side .grp{margin:0 12px 8px;font-size:var(--fs-xs);font-weight:600;color:var(--ink-3)}
+.main{flex:1;min-width:0;padding:40px 48px 80px}
+.wrap{max-width:1040px;margin:0 auto}
+
+/* ── 공통 부품 ── */
+h1{font-size:var(--fs-2xl);line-height:1.35;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:var(--fs-xl);line-height:1.4;margin:48px 0 16px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:var(--fs-l);line-height:1.4;margin:0 0 8px;font-weight:700}
+.lead{color:var(--ink-2);font-size:var(--fs-l);line-height:1.6;margin:0 0 32px}
+.muted{color:var(--ink-3)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow-sm)}
+a.card{display:block;transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--accent-line);transform:translateY(-1px)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.badge{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;font-size:var(--fs-xs);font-weight:600;
+  background:var(--surface-muted);color:var(--ink-2);white-space:nowrap}
+.badge.g{background:var(--accent-soft);color:var(--accent-ink)}
+.badge.w{background:var(--warn-soft);color:var(--warn-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line-hi);background:var(--surface);font-size:var(--fs-sm);font-weight:500;color:var(--ink-2)}
+.chip:hover{border-color:var(--ink-4)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r-btn);border:0;font-weight:700;
+  background:var(--accent);color:var(--on-accent)}
+.btn:hover{background:var(--accent-hover)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--surface-muted)}
+.note{display:flex;gap:10px;padding:16px 20px;border-radius:var(--r-md);background:var(--surface-muted);color:var(--ink-2);font-size:var(--fs-sm);line-height:1.55}
+.note.g{background:var(--accent-soft);color:var(--ink)}
+.note.w{background:var(--warn-soft);color:var(--ink);border:1px solid var(--warn-line)}
+.note svg{flex-shrink:0;margin-top:2px}
+.path{display:block;font-family:var(--mono);font-size:12.5px;line-height:1.5;background:var(--surface-muted);border-radius:var(--r-sm);padding:6px 10px;margin-top:6px;color:var(--ink-2);white-space:normal;overflow-wrap:anywhere}
+.crumb{font-size:var(--fs-s);color:var(--ink-3);margin-bottom:12px}
+.crumb a:hover{color:var(--accent-ink)}
+pre.code{margin:10px 0 0;background:var(--surface-muted);border-radius:var(--r-sm);padding:12px 14px;font:400 var(--fs-s)/1.6 var(--mono);overflow-x:auto;white-space:pre}
+
+/* ── 홈 ── */
+.hero{padding:16px 0 0}
+.hero h1{font-size:var(--fs-hero);line-height:1.25;font-weight:800;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--accent-ink)}
+.sit{display:flex;flex-direction:column;gap:16px;min-height:152px}
+.sit .q{font-weight:600;font-size:16px;line-height:1.5}
+.sit .to{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding-top:12px;border-top:1px solid var(--line)}
+.sit .to b{color:var(--accent-ink);display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-sm);font-weight:700}
+.sit .to span{font-size:var(--fs-xs);line-height:1.4;color:var(--ink-3)}
+.steps3{counter-reset:s}
+.steps3 .card{position:relative;padding-top:60px}
+.steps3 .card::before{counter-increment:s;content:counter(s);position:absolute;top:24px;left:24px;width:24px;height:24px;border-radius:50%;
+  background:var(--accent);color:var(--on-accent);font-weight:700;font-size:var(--fs-s);display:grid;place-items:center}
+
+/* ── 스킬 카드 ── */
+.sk,a.card.sk{display:flex;flex-direction:column;gap:6px}
+.sk .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.sk .t{font-weight:700;font-size:var(--fs-l);line-height:1.4}
+.sk .id{font:500 var(--fs-xs)/1.4 var(--mono);color:var(--ink-3)}
+.sk .d{color:var(--ink-2);font-size:var(--fs-sm);line-height:1.55;margin-top:2px}
+.filters{display:flex;flex-direction:column;gap:16px;margin-bottom:24px}
+.filters .lbl{font-size:var(--fs-s);line-height:1.4;font-weight:600;color:var(--ink-3);margin-bottom:8px}
+.count{font-size:var(--fs-s);color:var(--ink-3);margin-bottom:12px}
+
+/* ── 스킬 상세 ── */
+.say{display:flex;flex-wrap:wrap;gap:8px}
+.say button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:var(--r-btn);border:1px solid var(--accent-line);
+  background:var(--accent-soft);color:var(--ink);font-size:var(--fs-sm);font-weight:500;text-align:left}
+.say button:hover{border-color:var(--accent)}
+.say button svg{color:var(--accent-ink);flex-shrink:0}
+.ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.ol li{display:flex;gap:12px;align-items:flex-start}
+.ol .n{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-weight:700;font-size:var(--fs-xs);
+  background:var(--surface-muted);color:var(--ink-2)}
+.ol li.gate .n{background:var(--accent);color:var(--on-accent)}
+.ol .tx{line-height:24px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.mem{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;background:var(--surface)}
+.mem .nm{font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.mem .id{font:500 var(--fs-xs)/1.4 var(--mono);color:var(--ink-3);margin-top:2px}
+.mem p{margin:8px 0 0;font-size:var(--fs-s);line-height:1.5;color:var(--ink-2)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a,.links span{display:inline-flex;align-items:center;height:34px;padding:0 12px;border-radius:var(--r-sm);border:1px solid var(--line-hi);font-size:var(--fs-s);font-weight:600;background:var(--surface)}
+.links a:hover{border-color:var(--accent);color:var(--accent-ink)}
+.links span{color:var(--ink-3);border-style:dashed}
+.sec{margin-top:32px}
+.sec>.lbl{font-size:var(--fs-s);line-height:1.4;font-weight:600;color:var(--ink-3);margin-bottom:12px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+
+/* ── 흐름 지도 ── */
+.lane{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;margin-bottom:16px}
+.lane-h{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.stages{display:flex;flex-direction:column}
+.stage{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:var(--r-md);background:var(--surface-muted);border:1.5px solid transparent}
+.stage.opt{background:transparent;border:1.5px dashed var(--line-hi)}
+.stage .sl{font-size:var(--fs-s);line-height:1.4;font-weight:600;color:var(--ink-2)}
+.stage .ns{display:flex;flex-wrap:wrap;gap:8px}
+.arrow{height:26px;display:grid;place-items:center;color:var(--ink-4)}
+.arrow svg{transform:rotate(90deg)}
+.node{display:block;min-width:150px;padding:10px 12px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:var(--fs-s);line-height:1.4}
+.node:hover{border-color:var(--accent);color:var(--accent-ink)}
+.node small{display:block;font:500 var(--fs-xs)/1.4 var(--mono);color:var(--ink-3);margin-top:2px}
+.gate-start{display:flex;align-items:center;gap:16px;padding:20px 24px;border-radius:var(--r-lg);background:var(--accent-soft);border:1px solid var(--accent-line);margin-bottom:16px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:var(--fs-s);color:var(--ink-3);margin-bottom:16px}
+.legend i{display:inline-block;width:18px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px;background:var(--surface-muted)}
+.legend i.o{background:transparent;border:1.5px dashed var(--line-hi)}
+
+/* ── 표·용어 ── */
+.dl{display:grid;grid-template-columns:200px 1fr;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
+.dl>div{padding:16px 20px;border-bottom:1px solid var(--line)}
+.dl>div:nth-last-child(-n+2){border-bottom:0}
+.dl .k{font-weight:600;background:var(--surface-muted)}
+.copy-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--surface);padding:12px 20px;border-radius:999px;
+  font-weight:600;font-size:var(--fs-s);opacity:0;transition:.2s;pointer-events:none;z-index:99;max-width:calc(100vw - 32px);text-align:center}
+.copy-toast.on{opacity:1;transform:translateX(-50%)}
+.foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:var(--fs-s);color:var(--ink-3)}
+
+/* ── 반응형 ── */
+@media (max-width:960px){
+  .main{padding:32px 32px 64px}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .head{padding:0 16px;gap:10px}
+  .brand small{display:none}
+  .shell{display:block}
+  .side{position:sticky;top:var(--head-h);z-index:20;width:auto;height:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line)}
+  .side .grp{display:none}
+  .side{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px}
+  .side a{flex-shrink:0;height:40px;margin-bottom:0;white-space:nowrap}
+  .side a svg{display:none}
+  .main{padding:24px 16px 56px}
+  .card,.lane{padding:20px}
+  .chip{height:44px}
+  .sit{min-height:0}
+  .g2,.g3,.kv{grid-template-columns:minmax(0,1fr)}
+  .hero h1{font-size:30px}
+  h1{font-size:24px}
+  .dl{grid-template-columns:minmax(0,1fr)}
+  .dl>div:nth-last-child(2){border-bottom:1px solid var(--line)}
+  .dl .k{border-bottom:0}
+  .stage{grid-template-columns:minmax(0,1fr);gap:8px}
+  .node{flex:1 1 140px;min-width:0}
+  .search-pop{position:fixed;left:16px;right:16px;top:calc(var(--head-h) + 4px)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="head">
+  <a class="brand" href="#/" aria-label="minuet 안내판 홈">
+    <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+    <span>minuet <small>스킬 안내판</small></span>
+  </a>
+  <div class="search" role="search">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="sr" for="q">스킬 검색</label>
+    <input id="q" type="search" placeholder="하고 싶은 일 검색" autocomplete="off" aria-controls="qpop" aria-expanded="false">
+    <div class="search-pop" id="qpop" role="listbox" aria-label="검색 결과"></div>
+  </div>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="화면 밝기 바꾸기">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="메뉴"></nav>
+  <main class="main" id="main" tabindex="-1"><div class="wrap" id="view"></div></main>
+</div>
+<div class="copy-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+"use strict";
+var D = window.MINUET;
+var $view = document.getElementById("view");
+var IC = {
+  home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  flow:'<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h4a2 2 0 0 1 2 2v7"/>',
+  box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  start:'<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',
+  book:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>',
+  copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+  warn:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>'
+};
+function icon(n,s){ s=s||18; return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>'; }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+var SK = {}, AG = {}, PL = {}, RL = {};
+D.skills.forEach(function(s){ SK[s.id]=s; });
+D.agents.forEach(function(a){ AG[a.id]=a; });
+D.plugins.forEach(function(p){ PL[p.id]=p; });
+D.roles.forEach(function(r){ RL[r.id]=r; });
+
+function fullId(s){ return s.plugin==="root" ? s.id : s.plugin+":"+s.id; }
+function skillLink(id, cls){
+  var s = SK[id];
+  if(!s) return '<span>'+esc(id)+'</span>';
+  return '<a class="'+(cls||"")+'" href="#/skill/'+id+'">'+esc(s.title)+'</a>';
+}
+function roleBadge(r){ return '<span class="badge'+(r==="plan"||r==="design"?" g":"")+'">'+esc(RL[r].label)+'</span>'; }
+function skillCard(s){
+  return '<a class="card sk" href="#/skill/'+s.id+'" data-skill="'+s.id+'">'+
+    '<div class="top"><span class="t">'+esc(s.title)+'</span>'+roleBadge(s.role)+'</div>'+
+    '<span class="id">'+esc(fullId(s))+'</span>'+
+    '<span class="d">'+esc(s.oneLine)+'</span>'+
+    (s.note?'<span class="badge w" style="align-self:flex-start">설명이 부족해요</span>':'')+
+  '</a>';
+}
+
+/* ── 메뉴 ── */
+var NAV = [
+  ["#/", "home", "홈"],
+  ["#/skills", "list", "스킬 전체"],
+  ["#/flow", "flow", "작업 흐름"],
+  ["#/plugins", "box", "플러그인"],
+  ["#/agents", "users", "전문가"],
+  ["#/start", "start", "시작하기"],
+  ["#/glossary", "book", "용어 사전"]
+];
+function renderNav(cur){
+  document.getElementById("side").innerHTML = '<div class="grp">둘러보기</div>' + NAV.map(function(n){
+    var on = (n[0]==="#/" ? cur==="" : cur.indexOf(n[0].slice(2))===0);
+    return '<a href="'+n[0]+'"'+(on?' class="on" aria-current="page"':'')+'>'+icon(n[1])+'<span>'+n[2]+'</span></a>';
+  }).join("");
+}
+
+/* ── 홈 ── */
+var homeRole = "plan";
+function viewHome(){
+  var counts = D.roles.map(function(r){ return D.situations.filter(function(x){return x.role===r.id;}).length; });
+  var main = D.skills.filter(function(s){ return s.plugin!=="root"; }).length;
+  return '<section class="hero">'+
+      '<h1>무엇을 <em>만들고</em> 싶으세요?</h1>'+
+      '<p class="lead">지금 상황을 고르면 쓸 스킬과 Claude에게 할 말을 알려 드려요. minuet은 Claude가 기획, 디자인, 개발을 나눠 맡도록 만든 스킬 모음이에요.</p>'+
+    '</section>'+
+    '<div class="chips" role="group" aria-label="역할 고르기" id="roleChips">'+
+      D.roles.map(function(r,i){ return '<button class="chip" type="button" data-role="'+r.id+'" aria-pressed="'+(r.id===homeRole)+'">'+esc(r.label)+' '+counts[i]+'</button>'; }).join("")+
+    '</div>'+
+    '<div class="grid g3" id="sitGrid" style="margin-top:16px">'+sitCards(homeRole)+'</div>'+
+    '<h2>처음이라면 이렇게 써요</h2>'+
+    '<div class="grid g3 steps3">'+
+      '<div class="card"><h3>폴더 열기</h3><p class="muted" style="margin:0">받은 저장소 폴더를 Claude Code 프로젝트로 열어요. 플러그인 10개가 바로 켜져요.</p></div>'+
+      '<div class="card"><h3>말로 요청하기</h3><p class="muted" style="margin:0">"기획서 만들어줘"처럼 평소 말투로 요청해요. Claude가 알맞은 스킬을 찾아서 실행해요.</p></div>'+
+      '<div class="card"><h3>질문에 답하기</h3><p class="muted" style="margin:0">중간에 확인 질문이 오면 답해요. 결과물은 workspace/ 폴더에 쌓여요.</p></div>'+
+    '</div>'+
+    '<h2>한눈에 보기</h2>'+
+    '<div class="grid g3">'+
+      '<a class="card" href="#/plugins"><div class="muted">플러그인</div><div style="font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:4px 0">'+D.plugins.filter(function(p){return !p.isRoot;}).length+'개</div><div class="muted" style="font-size:var(--fs-s)">기획·디자인·개발·공통으로 나뉘어요</div></a>'+
+      '<a class="card" href="#/skills"><div class="muted">이 안내판에 정리한 스킬</div><div style="font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:4px 0">'+D.skills.length+'개</div><div class="muted" style="font-size:var(--fs-s)">플러그인 스킬 '+main+'개와 저장소 도구 '+(D.skills.length-main)+'개</div></a>'+
+      '<a class="card" href="#/flow"><div class="muted">작업 흐름</div><div style="font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:4px 0">2갈래</div><div class="muted" style="font-size:var(--fs-s)">기획 문서 갈래와 구현 갈래로 나뉘어요</div></a>'+
+    '</div>'+foot();
+}
+function sitCards(role){
+  return D.situations.filter(function(x){return x.role===role;}).map(function(x){
+    var s = SK[x.skill];
+    return '<a class="card sit" href="#/skill/'+x.skill+'" data-sit="'+esc(x.q)+'"><span class="q">'+esc(x.q)+'</span>'+
+      '<span class="to"><b>'+esc(s.title)+' '+icon("arrow",14)+'</b><span>'+esc(x.note)+'</span></span></a>';
+  }).join("");
+}
+function bindHome(){
+  var box = document.getElementById("roleChips");
+  box.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-role]"); if(!b) return;
+    homeRole = b.dataset.role;
+    box.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); });
+    document.getElementById("sitGrid").innerHTML = sitCards(homeRole);
+  });
+}
+
+/* ── 스킬 전체 ── */
+var fRole = "all", fPlugin = "all";
+function viewSkills(q){
+  if(q && q.plugin){ fPlugin = q.plugin; fRole = "all"; }
+  return '<div class="crumb"><a href="#/">홈</a> / 스킬 전체</div>'+
+    '<h1>스킬 전체</h1><p class="lead">역할이나 플러그인으로 좁혀 볼 수 있어요. 카드를 누르면 사용법이 나와요.</p>'+
+    '<div class="filters">'+
+      '<div><div class="lbl">역할</div><div class="chips" id="fRole" role="group" aria-label="역할로 거르기">'+
+        '<button class="chip" type="button" data-v="all" aria-pressed="'+(fRole==="all")+'">전체</button>'+
+        D.roles.map(function(r){ return '<button class="chip" type="button" data-v="'+r.id+'" aria-pressed="'+(fRole===r.id)+'">'+esc(r.label)+'</button>'; }).join("")+
+      '</div></div>'+
+      '<div><div class="lbl">플러그인</div><div class="chips" id="fPlugin" role="group" aria-label="플러그인으로 거르기">'+
+        '<button class="chip" type="button" data-v="all" aria-pressed="'+(fPlugin==="all")+'">전체</button>'+
+        D.plugins.map(function(p){ return '<button class="chip" type="button" data-v="'+p.id+'" aria-pressed="'+(fPlugin===p.id)+'">'+esc(p.name)+'</button>'; }).join("")+
+      '</div></div>'+
+    '</div>'+
+    '<div class="count" id="skCount"></div><div class="grid g3" id="skGrid"></div>'+foot();
+}
+function fillSkills(){
+  var order = D.roles.map(function(r){return r.id;});
+  var list = D.skills.filter(function(s){ return (fRole==="all"||s.role===fRole) && (fPlugin==="all"||s.plugin===fPlugin); })
+    .map(function(s,i){return [s,i];}).sort(function(a,b){ return (order.indexOf(a[0].role)-order.indexOf(b[0].role)) || (a[1]-b[1]); }).map(function(x){return x[0];});
+  document.getElementById("skCount").textContent = list.length ? "스킬 "+list.length+"개" : "";
+  var cap = fPlugin!=="all" && PL[fPlugin].capabilities;
+  document.getElementById("skGrid").innerHTML = list.length ? list.map(skillCard).join("") : cap ?
+    '<div class="card" style="grid-column:1/-1"><h3>'+esc(PL[fPlugin].name)+'에서 할 수 있는 일</h3><p class="muted" style="margin:0 0 12px">'+esc(PL[fPlugin].detail)+'</p><div class="chips">'+
+      cap.map(function(c){return '<span class="badge" style="height:32px;font-size:var(--fs-s)">'+esc(c)+'</span>';}).join("")+
+      '</div><p style="margin:14px 0 0"><a href="#/plugin/'+fPlugin+'" style="color:var(--accent-ink);font-weight:700">플러그인 설명 보기</a></p></div>' :
+    '<div class="note" style="grid-column:1/-1">'+icon("info")+'<span>고른 조건에 맞는 스킬이 없어요. 역할이나 플러그인을 바꿔 보세요.</span></div>';
+}
+function bindSkills(){
+  fillSkills();
+  [["fRole",function(v){fRole=v;}],["fPlugin",function(v){fPlugin=v;}]].forEach(function(p){
+    var box=document.getElementById(p[0]);
+    box.addEventListener("click",function(e){
+      var b=e.target.closest("button[data-v]"); if(!b) return;
+      p[1](b.dataset.v);
+      box.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); });
+      fillSkills();
+    });
+  });
+}
+
+/* ── 스킬 상세 ── */
+function viewSkill(id){
+  var s = SK[id]; if(!s) return viewMissing();
+  var p = PL[s.plugin];
+  var h = '<div class="crumb"><a href="#/">홈</a> / <a href="#/skills">스킬 전체</a> / <a href="#/plugin/'+p.id+'">'+esc(p.name)+'</a></div>';
+  h += '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px">'+roleBadge(s.role)+'<span class="badge">'+esc(p.name)+'</span><code class="muted">'+esc(fullId(s))+'</code></div>';
+  h += '<h1>'+esc(s.title)+'</h1><p class="lead">'+esc(s.oneLine)+'</p>';
+  if(s.note) h += '<div class="note w">'+icon("warn")+'<span>'+esc(s.note)+'</span></div>';
+
+  h += '<div class="sec"><div class="lbl">Claude에게 이렇게 말해 보세요 (누르면 복사돼요)</div><div class="say">'+
+    s.say.map(function(t){ return '<button type="button" data-copy="'+esc(t)+'">'+icon("copy",16)+'<span>'+esc(t)+'</span></button>'; }).join("")+'</div>'+
+    (s.sayExample?'<p class="muted" style="margin:10px 0 0;font-size:var(--fs-s)">문서에 이 스킬을 부르는 말이 적혀 있지 않아서, 스킬 이름으로 부르는 방법을 적었어요.</p>':'')+
+    (s.sayNote?'<p class="muted" style="margin:10px 0 0;font-size:var(--fs-s)">'+esc(s.sayNote)+'</p>':'')+'</div>';
+
+  h += '<div class="sec kv">'+
+    '<div class="card"><h3>준비할 것</h3><p style="margin:0;color:var(--ink-2)">'+esc(s.need)+'</p></div>'+
+    '<div class="card"><h3>받게 되는 것</h3><p style="margin:0;color:var(--ink-2)">'+esc(s.get)+'</p>'+
+      (s.paths||[]).map(function(x){ return '<code class="path">'+esc(x)+'</code>'; }).join("")+'</div>'+
+  '</div>';
+
+  if(s.modes && s.modes.length){
+    h += '<div class="sec"><div class="lbl">작업 방식</div><div class="grid g'+(s.modes.length>2?3:2)+'">'+
+      s.modes.map(function(m){ return '<div class="card"><h3>'+esc(m.name)+'</h3><p class="muted" style="margin:0">'+esc(m.t)+'</p></div>'; }).join("")+'</div></div>';
+  }
+  if(s.steps && s.steps.length && s.stepsKind==="list"){
+    h += '<div class="sec"><div class="lbl">'+esc(s.stepsLabel||"할 수 있는 일")+'</div><div class="card"><ul class="ol">'+s.steps.map(function(x){
+        return '<li class="'+(x.gate?"gate":"")+'"><span class="n" aria-hidden="true">•</span><span class="tx">'+esc(x.t)+(x.gate?' <span class="badge g">확인 지점</span>':'')+'</span></li>';
+      }).join("")+'</ul></div></div>';
+  } else if(s.steps && s.steps.length){
+    var gates = s.steps.filter(function(x){return x.gate;}).length;
+    h += '<div class="sec"><div class="lbl">진행 순서'+(gates?' · 초록 번호는 사람에게 확인받는 지점이에요 ('+gates+'곳)':'')+'</div>'+
+      '<div class="card"><ol class="ol">'+s.steps.map(function(x,i){
+        return '<li class="'+(x.gate?"gate":"")+'"><span class="n">'+(i+1)+'</span><span class="tx">'+esc(x.t)+(x.gate?' <span class="badge g">확인 지점</span>':'')+'</span></li>';
+      }).join("")+'</ol></div></div>';
+  }
+  if(s.team && s.team.length){
+    var mode = {seq:"차례로", par:"동시에", opt:"선택", role:""};
+    var hasSkill = s.team.some(function(m){ return SK[m[0]]; });
+    h += '<div class="sec"><div class="lbl">'+(hasSkill?'함께 일하는 담당 '+s.team.length+'곳 (전문가와 하위 스킬)':'함께 일하는 전문가 '+s.team.length+'명')+'</div><div class="team">'+
+      s.team.map(function(m){
+        var a = AG[m[0]], sk = SK[m[0]];
+        var label = a ? a.label : (sk ? sk.title : m[0]);
+        var desc = a ? a.t : (sk ? sk.oneLine : "");
+        var tag = mode[m[1]] ? '<span class="badge">'+mode[m[1]]+'</span>' : (sk ? '<span class="badge">스킬</span>' : '');
+        var inner = '<div class="nm"><span>'+esc(label)+'</span>'+tag+'</div><div class="id">'+esc(m[0])+'</div>'+(desc?'<p>'+esc(desc)+(a&&a.guess?' <span class="badge w">이름으로 짐작</span>':'')+'</p>':'');
+        return sk ? '<a class="mem" href="#/skill/'+sk.id+'">'+inner+'</a>' : '<div class="mem">'+inner+'</div>';
+      }).join("")+'</div></div>';
+  } else if(s.steps && s.team){
+    h += '<div class="sec"><div class="note">'+icon("info")+'<span>전문가를 부르지 않고 Claude가 직접 처리해요.</span></div></div>';
+  }
+  if((s.prev&&s.prev.length)||(s.next&&s.next.length)){
+    h += '<div class="sec grid g2">'+
+      '<div><div class="lbl" style="font-size:var(--fs-s);line-height:1.4;font-weight:600;color:var(--ink-3);margin-bottom:12px">이전 단계</div><div class="links">'+((s.prev&&s.prev.length)?s.prev.map(function(x){return skillLink(x);}).join(""):'<span>없어요</span>')+'</div></div>'+
+      '<div><div class="lbl" style="font-size:var(--fs-s);line-height:1.4;font-weight:600;color:var(--ink-3);margin-bottom:12px">다음 단계</div><div class="links">'+((s.next&&s.next.length)?s.next.map(function(x){return skillLink(x);}).join(""):'<span>없어요</span>')+'</div></div>'+
+    '</div>';
+  }
+  if(s.tip) h += '<div class="sec note g">'+icon("info")+'<span>'+esc(s.tip)+'</span></div>';
+  return h + foot();
+}
+
+/* ── 작업 흐름 ── */
+function lane(title, desc, stages){
+  return '<section class="lane"><div class="lane-h"><h3 style="margin:0">'+esc(title)+'</h3><span class="muted" style="font-size:var(--fs-s)">'+esc(desc)+'</span></div><div class="stages">'+
+    stages.map(function(st,i){
+      return (i?'<div class="arrow">'+icon("arrow",18)+'</div>':'')+
+        '<div class="stage'+(st.optional?" opt":"")+'"><span class="sl">'+esc(st.label)+'</span><div class="ns">'+
+        st.nodes.map(function(n){ var s=SK[n]; return '<a class="node" href="#/skill/'+n+'">'+esc(s.title)+'<small>'+esc(n)+'</small></a>'; }).join("")+
+        (st.note?'<p class="muted" style="margin:0;font-size:var(--fs-s);flex-basis:100%">'+esc(st.note)+'</p>':'')+'</div></div>';
+    }).join("")+'</div></section>';
+}
+function viewFlow(){
+  return '<div class="crumb"><a href="#/">홈</a> / 작업 흐름</div>'+
+    '<h1>작업 흐름</h1><p class="lead">스킬은 두 갈래로 이어져요. 기획 문서 갈래는 문서만 만들고, 구현 갈래는 스펙에서 시작해 디자인, 코드, 배포까지 가요.</p>'+
+    '<div class="legend"><span><i></i>기본 단계</span><span><i class="o"></i>건너뛰어도 되는 단계</span></div>'+
+    '<a class="gate-start" href="#/skill/start-project"><span class="brand-mark" aria-hidden="true">'+icon("start",16)+'</span><span><b>새 프로젝트 시작하기</b><br><span class="muted" style="font-size:var(--fs-s)">프로젝트 폴더가 없으면 어느 갈래에서 시작하든 이 단계를 먼저 거쳐요.</span></span></a>'+
+    '<h2 style="margin-top:8px">기획 문서 갈래</h2><p class="muted" style="margin:-6px 0 14px">결과물은 문서(.md)와 선택적인 HTML 보고서예요. 코드는 만들지 않아요. 사업기획과 서비스기획은 따로 진행해요.</p>'+
+    lane("사업기획", "회사 안팎을 설득하는 문서를 만들어요.", D.flow.business)+
+    lane("서비스기획", "서비스를 화면 단위로 기획해요.", D.flow.service)+
+    '<h2>구현 갈래</h2>'+
+    lane("구현 갈래", "스펙이 기준이 돼요. 디자인 단계는 건너뛸 수 있지만, 코드를 만들기 전에는 스펙이 꼭 있어야 해요.", D.flow.build)+
+    '<div class="note g">'+icon("info")+'<span>두 갈래는 이어져 있어요. 서비스 기획서를 스펙 만들기의 입력으로 쓰거나, 스펙 없이 화면 시안 만들기에 바로 넣을 수 있어요.</span></div>'+
+    '<h2>모든 스킬의 공통 규칙</h2><div class="grid g2">'+
+      D.patterns.map(function(p){ return '<div class="card" data-pattern="'+esc(p.title)+'"><h3>'+esc(p.title)+'</h3><p class="muted" style="margin:0">'+esc(p.t)+'</p></div>'; }).join("")+
+    '</div>'+foot();
+}
+
+/* ── 플러그인 ── */
+function viewPlugins(){
+  return '<div class="crumb"><a href="#/">홈</a> / 플러그인</div>'+
+    '<h1>플러그인</h1><p class="lead">관련 스킬과 전문가를 한 묶음으로 담은 단위예요. 저장소 폴더를 열면 플러그인 10개가 모두 켜져요.</p>'+
+    D.roles.map(function(r){
+      var ps = D.plugins.filter(function(p){return p.role===r.id;});
+      return '<h2>'+esc(r.label)+'</h2><div class="grid g2">'+ps.map(function(p){
+        return '<a class="card" href="#/plugin/'+p.id+'" data-plugin="'+p.id+'"><div style="display:flex;justify-content:space-between;gap:8px"><h3>'+esc(p.name)+'</h3><code class="muted">'+esc(p.id)+'</code></div>'+
+          '<p class="muted" style="margin:0 0 10px">'+esc(p.summary)+'</p><div class="chips"><span class="badge g">스킬 '+p.skillCount+'개</span>'+(p.agentCount?'<span class="badge">전문가 '+p.agentCount+'명</span>':'')+(p.isRoot?'<span class="badge">플러그인이 아니에요</span>':'')+'</div></a>';
+      }).join("")+'</div>';
+    }).join("")+foot();
+}
+function viewPlugin(id){
+  var p = PL[id]; if(!p) return viewMissing();
+  var sks = D.skills.filter(function(s){return s.plugin===id;});
+  var ags = D.agents.filter(function(a){return a.plugin===id;});
+  var h = '<div class="crumb"><a href="#/">홈</a> / <a href="#/plugins">플러그인</a> / '+esc(p.name)+'</div>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px">'+roleBadge(p.role)+'<code class="muted">'+esc(p.id)+'</code><span class="muted" style="font-size:var(--fs-s)">폴더 <code>'+esc(p.folder)+'</code></span></div>'+
+    '<h1>'+esc(p.name)+'</h1><p class="lead">'+esc(p.summary)+'</p><p style="color:var(--ink-2)">'+esc(p.detail)+'</p>';
+  if(p.note) h += '<div class="note w">'+icon("warn")+'<span>'+esc(p.note)+'</span></div>';
+  if(p.capabilities) h += '<h2>할 수 있는 일 '+p.capabilities.length+'가지</h2><div class="chips">'+p.capabilities.map(function(c){return '<span class="badge" style="height:32px;font-size:var(--fs-s)">'+esc(c)+'</span>';}).join("")+'</div>';
+  if(sks.length) h += '<h2>스킬 '+sks.length+'개'+(sks.length<p.skillCount?' <span class="muted" style="font-size:var(--fs-m);font-weight:500">(전체 '+p.skillCount+'개 중 이름이 확인된 것)</span>':'')+'</h2><div class="grid g3">'+sks.map(skillCard).join("")+'</div>';
+  if(ags.length) h += '<h2>전문가 '+ags.length+'명'+(ags.length<p.agentCount?' <span class="muted" style="font-size:var(--fs-m);font-weight:500">(전체 '+p.agentCount+'명 중 이름이 확인된 사람)</span>':'')+'</h2><div class="team">'+ags.map(agentCard).join("")+'</div>';
+  return h + foot();
+}
+function agentCard(a){
+  var used = D.skills.filter(function(s){ return (s.team||[]).some(function(m){return m[0]===a.id;}); });
+  return '<div class="mem" data-agent="'+a.id+'"><div class="nm"><span>'+esc(a.label)+'</span>'+(a.guess?'<span class="badge w">이름으로 짐작</span>':'')+'</div><div class="id">'+esc(a.id)+'</div><p>'+esc(a.t)+'</p>'+
+    (used.length?'<p style="margin-top:8px">'+used.map(function(s){return '<a href="#/skill/'+s.id+'" style="color:var(--accent-ink);font-weight:600">'+esc(s.title)+'</a>';}).join(" · ")+'</p>':'')+'</div>';
+}
+function viewAgents(){
+  return '<div class="crumb"><a href="#/">홈</a> / 전문가</div>'+
+    '<h1>전문가</h1><p class="lead">스킬이 일을 나눠 맡기는 역할이에요. '+D.agents.length+'명을 플러그인별로 모았어요. 이름 아래 링크는 그 전문가를 부르는 스킬이에요.</p>'+
+    '<div class="note" style="margin-bottom:8px">'+icon("info")+'<span>"이름으로 짐작" 표시가 붙은 전문가는 문서에 역할 설명이 없어서, 이름을 보고 설명을 적었어요.</span></div>'+
+    D.plugins.filter(function(p){ return D.agents.some(function(a){return a.plugin===p.id;}); }).map(function(p){
+      return '<h2>'+esc(p.name)+'</h2><div class="team">'+D.agents.filter(function(a){return a.plugin===p.id;}).map(agentCard).join("")+'</div>';
+    }).join("")+foot();
+}
+
+/* ── 시작하기 ── */
+function viewStart(){
+  return '<div class="crumb"><a href="#/">홈</a> / 시작하기</div>'+
+    '<h1>시작하기</h1><p class="lead">설치 방법, 결과물이 쌓이는 위치, 시안을 보는 방법을 정리했어요.</p>'+
+    '<h2>설치하기</h2><div class="grid">'+D.install.map(function(x,i){
+      return '<div class="card"><h3>'+(i+1)+'. '+esc(x.title)+'</h3><p class="muted" style="margin:0">'+esc(x.t)+'</p>'+(x.code?'<pre class="code">'+esc(x.code)+'</pre><button class="btn ghost" type="button" data-copy="'+esc(x.code)+'" style="margin-top:10px;height:36px">'+icon("copy",15)+'명령어 복사</button>':'')+'</div>';
+    }).join("")+'</div>'+
+    '<div class="note" style="margin-top:14px">'+icon("info")+'<span>설치된 스킬은 플러그인 이름이 앞에 붙어서 보여요. 예를 들어 서비스 기획서 쓰기는 plan-service:build-service-plan으로 보여요.</span></div>'+
+    '<h2>새 버전 받기</h2><div class="dl">'+D.update.map(function(x){ return '<div class="k">'+esc(x.t)+'</div><div><code>'+esc(x.code)+'</code></div>'; }).join("")+'</div>'+
+    '<h2>결과물이 쌓이는 곳</h2><p class="muted">새 프로젝트를 시작하면 workspace/ 아래에 프로젝트 폴더가 생겨요.</p>'+
+    '<div class="dl">'+D.workspace.map(function(x){ return '<div class="k"><code>'+esc(x.path)+'</code></div><div>'+esc(x.t)+'</div>'; }).join("")+'</div>'+
+    '<div class="note" style="margin-top:14px">'+icon("info")+'<span>저장소에는 pipeline/ 폴더와 concept-brief.md만 기록돼요. 기획, 스펙, 디자인 폴더는 각 프로젝트 저장소에서 관리해요.</span></div>'+
+    '<h2>화면 시안 열어 보기</h2><p class="muted">시안 HTML은 위쪽 폴더의 CSS를 불러오기 때문에, 파일을 더블클릭하지 말고 간단한 서버로 열어야 해요.</p>'+
+    '<div class="card"><pre class="code" style="margin:0">cd workspace &amp;&amp; python3 -m http.server 8080</pre><button class="btn ghost" type="button" data-copy="cd workspace &amp;&amp; python3 -m http.server 8080" style="margin-top:10px;height:36px">'+icon("copy",15)+'명령어 복사</button>'+
+      '<p class="muted" style="margin:12px 0 0">브라우저에서 http://localhost:8080/&lt;프로젝트&gt;/&lt;프로젝트&gt;-design/screen/&lt;대상&gt;/_review/index.html 을 열어요. 시안을 고친 뒤 다시 볼 때는 주소 끝에 ?v=2를 붙여야 새 내용이 보여요.</p></div>'+
+    '<h2>주의할 파일</h2><div class="note w">'+icon("warn")+'<span>scripts/reset-claude.sh는 ~/.claude 같은 Claude Code 캐시·설정 폴더를 지워서 초기화해요. 실행하면 확인 질문이 나오지만, 지운 설정은 되돌릴 수 없으니 필요할 때만 실행하세요.</span></div>'+
+    '<h2>선택 설정</h2><div class="card"><h3>사진 검색 키 (Unsplash)</h3><p class="muted" style="margin:0">design/config.local.env.example을 같은 폴더에 config.local.env로 복사하고 키를 넣으면, 이미지·아이콘 구하기가 Unsplash에서 사진을 찾아요. 키가 없어도 Openverse에서 찾아요. 이 파일은 저장소에 올라가지 않아요.</p></div>'+
+    foot();
+}
+
+/* ── 용어 사전 ── */
+function viewGlossary(){
+  return '<div class="crumb"><a href="#/">홈</a> / 용어 사전</div>'+
+    '<h1>용어 사전</h1><p class="lead">안내판과 스킬 문서에 자주 나오는 말을 쉽게 풀었어요.</p>'+
+    '<div class="dl">'+D.glossary.map(function(g){ return '<div class="k" data-term="'+esc(g.term)+'">'+esc(g.term)+'</div><div>'+esc(g.t)+'</div>'; }).join("")+'</div>'+foot();
+}
+function viewMissing(){
+  return '<h1>페이지를 찾지 못했어요</h1><p class="lead">주소가 바뀌었거나 없는 항목이에요.</p><a class="btn" href="#/">홈으로 가기</a>';
+}
+function foot(){
+  return '<div class="foot">이 안내판은 저장소에 남아 있는 안내 문서(CLAUDE.md, README.md, 가이드.html, marketplace.json)와 Git 기록에 남은 파일 이름을 바탕으로 만들었어요. 문서에 설명이 없는 항목에는 표시를 남겼어요.</div>';
+}
+
+/* ── 검색 ── */
+var $q = document.getElementById("q"), $pop = document.getElementById("qpop"), selIdx = -1;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g,""); }
+function search(term){
+  var t = norm(term); if(!t) return [];
+  var out = [];
+  D.skills.forEach(function(s){
+    var hay = norm([s.title,s.id,s.oneLine,s.say.join(" "),PL[s.plugin].name].join(" "));
+    if(hay.indexOf(t)>=0) out.push({href:"#/skill/"+s.id, t:s.title, d:fullId(s)+" · "+s.oneLine, rank: norm(s.title).indexOf(t)>=0?0:1});
+  });
+  D.situations.forEach(function(x){ if(norm(x.q).indexOf(t)>=0) out.push({href:"#/skill/"+x.skill, t:x.q, d:"상황 · "+SK[x.skill].title, rank:2}); });
+  D.plugins.forEach(function(p){ if(norm(p.name+p.id).indexOf(t)>=0) out.push({href:"#/plugin/"+p.id, t:p.name, d:"플러그인 · "+p.summary, rank:1}); });
+  D.agents.forEach(function(a){ if(norm(a.label+a.id).indexOf(t)>=0) out.push({href:"#/agents", t:a.label, d:"전문가 · "+a.id, rank:3}); });
+  D.glossary.forEach(function(g){ if(norm(g.term).indexOf(t)>=0) out.push({href:"#/glossary", t:g.term, d:"용어 · "+g.t, rank:3}); });
+  return out.sort(function(a,b){return a.rank-b.rank;}).slice(0,12);
+}
+function drawPop(){
+  var r = search($q.value);
+  if(!$q.value.trim()){ $pop.classList.remove("on"); $q.setAttribute("aria-expanded","false"); return; }
+  $pop.innerHTML = r.length ? r.map(function(x,i){ return '<a role="option" href="'+x.href+'"'+(i===selIdx?' class="sel" aria-selected="true"':'')+'><div class="t">'+esc(x.t)+'</div><div class="d">'+esc(x.d)+'</div></a>'; }).join("") :
+    '<div class="empty">찾는 내용이 없어요. "기획", "시안", "배포"처럼 짧게 입력해 보세요.</div>';
+  $pop.classList.add("on"); $q.setAttribute("aria-expanded","true");
+}
+$q.addEventListener("input", function(){ selIdx=-1; drawPop(); });
+$q.addEventListener("keydown", function(e){
+  var items = $pop.querySelectorAll("a");
+  if(e.key==="ArrowDown"){ e.preventDefault(); selIdx=Math.min(selIdx+1,items.length-1); drawPop(); }
+  else if(e.key==="ArrowUp"){ e.preventDefault(); selIdx=Math.max(selIdx-1,0); drawPop(); }
+  else if(e.key==="Enter"){ var a = items[selIdx<0?0:selIdx]; if(a){ location.hash=a.getAttribute("href"); closePop(); } }
+  else if(e.key==="Escape"){ closePop(); }
+});
+function closePop(){ $pop.classList.remove("on"); $q.setAttribute("aria-expanded","false"); $q.value=""; selIdx=-1; $q.blur(); }
+document.addEventListener("click", function(e){ if(!e.target.closest(".search")) $pop.classList.remove("on"); });
+$pop.addEventListener("click", function(e){ if(e.target.closest("a")) setTimeout(closePop,0); });
+
+/* ── 복사 ── */
+var toastT;
+function toast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove("on");},1800); }
+function copy(text){
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select(); var ok=false; try{ ok=document.execCommand("copy"); }catch(e){} ta.remove();
+    toast(ok ? "복사했어요. Claude 입력창에 붙여 넣으세요." : "복사하지 못했어요. 글자를 직접 선택해서 복사해 주세요.");
+  }
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(function(){ toast("복사했어요. Claude 입력창에 붙여 넣으세요."); }, fallback);
+  } else fallback();
+}
+document.addEventListener("click", function(e){ var b=e.target.closest("[data-copy]"); if(b) copy(b.getAttribute("data-copy")); });
+
+/* ── 화면 밝기 ── */
+var THEME_KEY="minuet-studio-theme";
+function applyTheme(t){ if(t) document.documentElement.setAttribute("data-theme",t); else document.documentElement.removeAttribute("data-theme"); }
+try{ applyTheme(localStorage.getItem(THEME_KEY)); }catch(e){}
+document.getElementById("themeBtn").addEventListener("click", function(){
+  var dark = document.documentElement.getAttribute("data-theme")==="dark" ||
+    (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+  var next = dark ? "light" : "dark"; applyTheme(next);
+  try{ localStorage.setItem(THEME_KEY,next); }catch(e){}
+});
+
+/* ── 라우팅 ── */
+function route(){
+  var hash = location.hash.replace(/^#\/?/,"");
+  var parts = hash.split("?"), path = parts[0], q = {};
+  (parts[1]||"").split("&").forEach(function(kv){ if(kv){ var p=kv.split("="); q[decodeURIComponent(p[0])]=decodeURIComponent(p[1]||""); } });
+  var seg = path.split("/");
+  var html, bind;
+  switch(seg[0]){
+    case "": html=viewHome(); bind=bindHome; break;
+    case "skills": html=viewSkills(q); bind=bindSkills; break;
+    case "skill": html=viewSkill(seg[1]); break;
+    case "flow": html=viewFlow(); break;
+    case "plugins": html=viewPlugins(); break;
+    case "plugin": html=viewPlugin(seg[1]); break;
+    case "agents": html=viewAgents(); break;
+    case "start": html=viewStart(); break;
+    case "glossary": html=viewGlossary(); break;
+    default: html=viewMissing();
+  }
+  renderNav(path);
+  $view.innerHTML = html;
+  if(bind) bind();
+  var titleEl = $view.querySelector("h1");
+  document.title = (titleEl && path ? titleEl.textContent+" · " : "") + "minuet 안내판";
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", route);
+route();
+window.__MINUET_ROUTES = function(){
+  return ["#/","#/skills","#/flow","#/plugins","#/agents","#/start","#/glossary"]
+    .concat(D.skills.map(function(s){return "#/skill/"+s.id;}))
+    .concat(D.plugins.map(function(p){return "#/plugin/"+p.id;}));
+};
+})();
+</script>
+</body>
+</html>

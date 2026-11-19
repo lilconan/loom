@@ -1,0 +1,428 @@
+{
+ "note": "연습 모드 녹화본. make_mock.py 가 만든다.",
+ "turns": [
+  [
+   {
+    "type": "system",
+    "subtype": "init",
+    "session_id": "mock-session"
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "제안서를 시작할게요. RFP 요구사항을 정리하고 있어요."
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Bash",
+       "input": {
+        "command": "mkdir -p <slug>-business/_proposal"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/_proposal/brief.md",
+        "content": "# 제안 브리핑\n\n(연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-planner",
+        "description": "제안서 모드: RFP 요구사항 구조화"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/_proposal/planner.md",
+        "content": "# RFP 구조화\n\n(연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "킥오프 자료를 정리했어요. RFP 요구사항 12개를 기능 7개, 비기능 3개, 관리 2개로 나눴어요.\n\n**배점이 큰 항목과 공략 포인트**\n1. 수행 방안(40점): 걷기 리워드 앱 운영 경험을 구체적인 수치로 보여 줘야 해요.\n2. 관리 방안(30점): 단계별 검수 기준과 품질 관리 계획이 필요해요.\n\n**빠진 입력**: 투입 인력 단가가 없어요. 소프트웨어 기술자 노임단가 기준을 추천해요.\n\n이대로 조사를 시작할까요?\n\n[[MINUET-WAIT:KICKOFF]]"
+      }
+     ]
+    }
+   },
+   {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "total_cost_usd": 0.24,
+    "result": "킥오프 자료를 정리했어요. RFP 요구사항 12개를 기능 7개, 비기능 3개, 관리 2개로 나눴어요.\n\n**배점이 큰 항목과 공략 포인트**\n1. 수행 방안(40점): 걷기 리워드 앱 운영 경험을 구체적인 수치로 보여 줘야 해요.\n2. 관리 방안(30점): 단계별 검수 기준과 품질 관리 계획이 필요해요.\n\n**빠진 입력**: 투입 인력 단가가 없어요. 소프트웨어 기술자 노임단가 기준을 추천해요.\n\n이대로 조사를 시작할까요?\n\n[[MINUET-WAIT:KICKOFF]]"
+   }
+  ],
+  [
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "네 명이 제안서 모드로 동시에 조사하고 있어요."
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-analyst",
+        "description": "제안서 모드: analysis"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-researcher",
+        "description": "제안서 모드: research"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-data-analyst",
+        "description": "제안서 모드: data"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-feasibility",
+        "description": "제안서 모드: feasibility"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/_proposal/analysis.md",
+        "content": "# analysis.md\n\n(연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/_proposal/research.md",
+        "content": "# research.md\n\n(연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/_proposal/data.md",
+        "content": "# data.md\n\n(연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/_proposal/feasibility.md",
+        "content": "# feasibility.md\n\n(연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-execution-planner",
+        "description": "제안서 모드: 단계 구성과 견적"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/_proposal/execution.md",
+        "content": "# 일정과 견적\n\n(연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-stakeholder",
+        "description": "제안서 모드: 평가위원 관점"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/_proposal/stakeholder.md",
+        "content": "# 평가위원 관점\n\n(연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "조사와 일정·견적을 마쳤어요.\n\n**요구사항 대응**: 완전 대응 10개 · 부분 대응 2개 · 미대응 0개\n**견적 합계**: 1억 8,400만 원 (예산 2억 원 안)\n**감점 위험**: 오프라인 행사 운영 경험이 없어요.\n\n이 방향으로 본문을 쓸까요?\n\n[[MINUET-WAIT:DRAFT]]"
+      }
+     ]
+    }
+   },
+   {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "total_cost_usd": 1.31,
+    "result": "조사와 일정·견적을 마쳤어요.\n\n**요구사항 대응**: 완전 대응 10개 · 부분 대응 2개 · 미대응 0개\n**견적 합계**: 1억 8,400만 원 (예산 2억 원 안)\n**감점 위험**: 오프라인 행사 운영 경험이 없어요.\n\n이 방향으로 본문을 쓸까요?\n\n[[MINUET-WAIT:DRAFT]]"
+   }
+  ],
+  [
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "작성 담당이 제안서 본문을 쓰고 있어요."
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-writer",
+        "description": "제안서 모드: 본문 작성"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/proposal/<slug>.md",
+        "content": "# OO시 걷기 활성화 앱 구축 제안서\n\n<!-- SECTION:01_summary -->\n## 1. 제안 요약\n(연습 모드 예시)\n<!-- /SECTION -->\n\n<!-- SECTION:03_requirements -->\n## 3. 요구사항 대응\n| RFP 요구사항 | 우리의 대응 | 근거 |\n|---|---|---|\n| R-01 회원 가입 | 휴대폰 본인 인증 | 기존 앱 운영 |\n<!-- /SECTION -->\n\n<!-- SECTION:10_final -->\n## 10. 최종 요약\n대응률 100%\n<!-- /SECTION -->\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-reviewer",
+        "description": "제안서 모드: RFP 정합성 검토"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/_proposal/review.md",
+        "content": "# 검토 결과: 통과\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "제안서를 완성했어요.\n\n- 본문: `<slug>-business/proposal/<slug>.md`\n- 요구사항 대응률: 100% (부분 대응 2개 포함)\n- 견적 합계: 1억 8,400만 원\n\n다음 단계로 '보고서로 바꾸기'를 쓸 수 있어요.\n\n[[MINUET-WAIT:DONE]]"
+      }
+     ]
+    }
+   },
+   {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "total_cost_usd": 1.88,
+    "result": "제안서를 완성했어요.\n\n- 본문: `<slug>-business/proposal/<slug>.md`\n- 요구사항 대응률: 100% (부분 대응 2개 포함)\n- 견적 합계: 1억 8,400만 원\n\n다음 단계로 '보고서로 바꾸기'를 쓸 수 있어요.\n\n[[MINUET-WAIT:DONE]]"
+   }
+  ]
+ ]
+}

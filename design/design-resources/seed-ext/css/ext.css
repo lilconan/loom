@@ -1,0 +1,33 @@
+/* seed-ext — minuet 이 seed 문법으로 더한 컴포넌트. seed 에 없는 형태만 둔다.
+ * 규칙: seed 토큰(var(--seed-*))만 쓰고 16진수 색을 직접 쓰지 않는다. all.css 뒤에 링크한다.
+ * 이 파일은 seed-design 원본이 아니라 minuet 자체 저작물이다. */
+
+/* 모바일 하단 탭바: seed 에는 문서만 있고 CSS 가 없다.
+ * <nav class="seed-x-tabbar"><a class="seed-x-tabbar__item seed-x-tabbar__item--selected_true">…</a></nav> */
+.seed-x-tabbar{position:sticky;bottom:0;display:flex;align-items:stretch;height:calc(56px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);
+  background:var(--seed-color-bg-layer-floating);border-top:1px solid var(--seed-color-stroke-neutral-muted)}
+.seed-x-tabbar__item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--seed-dimension-x1);
+  color:var(--seed-color-fg-neutral-subtle);font-size:var(--seed-font-size-t2);font-weight:var(--seed-font-weight-medium);text-decoration:none}
+.seed-x-tabbar__item--selected_true{color:var(--seed-color-fg-neutral);font-weight:var(--seed-font-weight-bold)}
+.seed-x-tabbar__icon{width:24px;height:24px}
+
+/* 하단 고정 버튼 독: 화면 맨 아래에 주요 버튼 1~2개를 붙인다.
+ * <div class="seed-x-cta-dock seed-x-cta-dock--placement_overlay">…버튼…</div> */
+.seed-x-cta-dock{display:flex;gap:var(--seed-dimension-x2);padding:var(--seed-dimension-x3) var(--seed-dimension-spacing-x-global-gutter) calc(var(--seed-dimension-x3) + env(safe-area-inset-bottom,0px));
+  background:var(--seed-color-bg-layer-default)}
+.seed-x-cta-dock > *{flex:1}
+.seed-x-cta-dock--placement_overlay{position:sticky;bottom:0;border-top:1px solid var(--seed-color-stroke-neutral-muted)}
+.seed-x-cta-dock--placement_flow{position:static}
+
+/* 중립 카드 표면: callout·page-banner 는 알림용이라 일반 카드로 쓸 수 없다.
+ * <section class="seed-x-surface seed-x-surface--tone_layer">…</section> */
+.seed-x-surface{border-radius:var(--seed-radius-r3);padding:var(--seed-dimension-x4)}
+.seed-x-surface--tone_layer{background:var(--seed-color-bg-layer-default);border:1px solid var(--seed-color-stroke-neutral-muted)}
+.seed-x-surface--tone_weak{background:var(--seed-color-bg-neutral-weak)}
+.seed-x-surface--tone_brand{background:var(--seed-color-bg-brand-weak)}
+
+/* 값 + 라벨 세로 쌍: 기록·통계 숫자를 보여 줄 때 쓴다.
+ * <div class="seed-x-stat"><span class="seed-x-stat__value">12.4km</span><span class="seed-x-stat__label">이번 주</span></div> */
+.seed-x-stat{display:flex;flex-direction:column;gap:var(--seed-dimension-x0_5,2px)}
+.seed-x-stat__value{font-size:var(--seed-font-size-t7);font-weight:var(--seed-font-weight-bold);color:var(--seed-color-fg-neutral);font-variant-numeric:tabular-nums}
+.seed-x-stat__label{font-size:var(--seed-font-size-t3);color:var(--seed-color-fg-neutral-muted)}

@@ -1,0 +1,59 @@
+{
+  "name": "minuet-claude",
+  "description": "직군/역할별 Claude Code 스킬·에이전트 모음 (로컬 전용)",
+  "owner": {
+    "name": "mjchoi"
+  },
+  "plugins": [
+    {
+      "name": "context",
+      "source": "./context/.claude",
+      "description": "범용 스펙 저작 스킬 build-context + 에이전트 7종(input-analyst·축별 저작 5종(ia/db/policy-api/job/screen, ia 는 조건부 runtime 겸임)·consistency-qa, 스택 무관)"
+    },
+    {
+      "name": "dev-flutter",
+      "source": "./dev/flutter/.claude",
+      "description": "Flutter 앱 개발 스킬 12종 + composer 에이전트 12종"
+    },
+    {
+      "name": "dev-code",
+      "source": "./dev/code/.claude",
+      "description": "코드 작업 스킬 6종 (debug/docs/explain/refactoring/self-review/test)"
+    },
+    {
+      "name": "dev-deploy",
+      "source": "./dev/deploy/.claude",
+      "description": "Android/iOS 배포 워크플로 스킬 2종(init-deploy 셋업 + build-deploy 오케스트레이터) + 배포 워커 2종(deploy-android/deploy-ios). fastlane 기반, flavor 감지·스토어(내부/베타)+Firebase App Distribution 채널"
+    },
+    {
+      "name": "design",
+      "source": "./design/.claude",
+      "description": "seed 디자인 시스템(design-resources/seed/ — SEED Design Apache-2.0 이식본, 컴포넌트 87종·토큰 전량) 기반 고품질 와이어프레임 저작 — 스킬 8종 + 에이전트 6종(screen-designer·screen-sketcher·resource-designer·design-reference-researcher·brand-asset-designer·asset-fetcher). init-project-design(프로젝트 폴더 부트스트랩·아이콘 복사)·build-screen-sketcher(선택, 정식 전 화면당 N방향 저비용 구도 스케치)·build-screen-design(seed 컴포넌트로 HTML 화면 배치 생성 + spec 승격)·build-screen-overview(생성 화면을 앱 전체 조망 _review/ 로 재조립)·add-layout(화면 유형 골격을 한 번에 하나씩 사람 검토로 저작)·build-brand-asset(더미 로고 → 실제 로고·마스코트·일러스트, 방향 N개 draft 후 확정)·find-design-assets(무료 아이콘·사진 즉석 조달)·build-claude-design(완성 화면을 Claude Design 프로젝트로 이식 — .dc.html 편집가능 변환·디자인시스템 선택 게이트·컨텍스트 0 대용량 자산 업로드·재실행 델타 멱등). 색·타이포·컴포넌트는 seed 가 규정하므로 프로젝트가 저작하는 축은 레이아웃 하나뿐이고, seed 가 주지 않는 브랜드 자산·아이콘 실파일·사진은 위 두 스킬이 채운다."
+    },
+    {
+      "name": "dev-git",
+      "source": "./dev/git/.claude",
+      "description": "Git 워크플로 스킬 6종 (branch/commit/commit-doc/pr/rebase/release-note)"
+    },
+    {
+      "name": "plan-business",
+      "source": "./plan/business/.claude",
+      "description": "사업기획 스킬 3종(businessplan·proposal 생성 + report 3분할 탭 HTML 렌더러) + business 에이전트 9종"
+    },
+    {
+      "name": "plan-service",
+      "source": "./plan/service/.claude",
+      "description": "서비스기획 스킬 2종 + 에이전트 8종(service-* 조사 6 + service-writer 저작 + service-consistency-qa 검증). 화면단위 분할 + foundation SSOT"
+    },
+    {
+      "name": "pipeline",
+      "source": "./pipeline/.claude",
+      "description": "파이프라인 단계 정합 감지 보드 + 새 프로젝트 개시 게이트 — service-plan·context·design·impl 산출물이 조인키로 공유하는 계보를 git 커밋으로 추적. 단계 연결은 방향 없는 대칭 엣지라 기획발·디자인발 변경을 다 잡아 어긋난 단계(⚠️)를 워크스페이스 pipeline/status.md 에 표시. 락 stage 5개(business-plan 은 락 전용). Stop hook 자동 detect(문서 미독·토큰 ~0) + skill(pipeline-status: init/detect/stamp/lock/queue · start-project: 새 프로젝트 부트스트랩 게이트) + 세션당 notes/ 규약(rules/notes-protocol.md). 스크립트만 status.md·.pipeline.json 저작, 세션만 notes 저작"
+    },
+    {
+      "name": "dev-server",
+      "source": "./dev/server/.claude",
+      "description": "백엔드 서버 구현 스킬 2종(init-server-project 슬롯 부트스트랩 + build-server-impl 오케스트레이터) + 워커 4종(server-schema-composer 전 area 배치 영속 · server-area-composer target×area 계약+정책+테스트 · server-job-composer area 단위 스케줄+이벤트 잡 · server-impl-qa 스펙↔코드 검증). context 의 backend 4축(db·api·policy·job)을 소비해 코드를 생성하며, 스택 의존부는 reference/<stack>/ 템플릿으로 격리한다(1순위 NestJS+TypeORM, 현재 MySQL 8 전용). 마이그레이션·Repository 레이어·테스트를 필수 산출물로 강제"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "extraKnownMarketplaces": {
+    "minuet-claude": {
+      "source": {
+        "source": "directory",
+        "path": "."
+      }
+    }
+  },
+  "enabledPlugins": {
+    "context@minuet-claude": true,
+    "dev-flutter@minuet-claude": true,
+    "dev-code@minuet-claude": true,
+    "dev-deploy@minuet-claude": true,
+    "design@minuet-claude": true,
+    "dev-git@minuet-claude": true,
+    "plan-business@minuet-claude": true,
+    "plan-service@minuet-claude": true,
+    "pipeline@minuet-claude": true,
+    "dev-server@minuet-claude": true
+  },
+  "permissions": {
+    "ask": [
+      "mcp__claude-design__create_project"
+    ]
+  }
+}

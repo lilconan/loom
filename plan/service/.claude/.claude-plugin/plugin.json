@@ -1,0 +1,5 @@
+{
+  "name": "plan-service",
+  "description": "서비스 기획 스킬(build-service-plan)과 전문가 7명(조사 5 + 작성 1 + 검증 1). 서비스를 화면 단위 기획서로 나눠 쓴다.",
+  "version": "0.1.0"
+}

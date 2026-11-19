@@ -1,0 +1,459 @@
+{
+ "note": "연습 모드 녹화본. make_mock.py 가 만든다.",
+ "turns": [
+  [
+   {
+    "type": "system",
+    "subtype": "init",
+    "session_id": "mock-session"
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "사업기획서를 시작할게요. 입력하신 내용을 브리핑으로 정리하고 있어요."
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Bash",
+       "input": {
+        "command": "mkdir -p <slug>-business/_work"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/_work/brief.md",
+        "content": "# 브리핑\n\n- 테마: (연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-planner",
+        "description": "과제 분해와 가치 제안"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/_work/planner.md",
+        "content": "# 기획 메모\n\n## 핵심 질문\n1. 사용자가 두 번째 러닝까지 이어지는가\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "킥오프 자료를 정리했어요. `<slug>-business/_work/planner.md`에 과제 분해와 가치 제안 초안이 있어요.\n\n**가치 제안 초안**: 혼자 달리다 그만두는 직장인에게, 시간과 페이스가 맞는 이웃을 이어 줘서 꾸준히 달리게 한다.\n\n**빠진 핵심 질문**\n1. 손익분기 목표 기간: 24개월을 추천해요.\n2. 수익 모델: 첫해는 무료로 사용자를 모으고, 2년 차에 제휴 광고를 붙이는 것을 추천해요.\n\n이대로 조사를 시작할까요?\n\n[[MINUET-WAIT:KICKOFF]]"
+      }
+     ]
+    }
+   },
+   {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "total_cost_usd": 0.21,
+    "result": "킥오프 자료를 정리했어요. `<slug>-business/_work/planner.md`에 과제 분해와 가치 제안 초안이 있어요.\n\n**가치 제안 초안**: 혼자 달리다 그만두는 직장인에게, 시간과 페이스가 맞는 이웃을 이어 줘서 꾸준히 달리게 한다.\n\n**빠진 핵심 질문**\n1. 손익분기 목표 기간: 24개월을 추천해요.\n2. 수익 모델: 첫해는 무료로 사용자를 모으고, 2년 차에 제휴 광고를 붙이는 것을 추천해요.\n\n이대로 조사를 시작할까요?\n\n[[MINUET-WAIT:KICKOFF]]"
+   }
+  ],
+  [
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "분석, 리서치, 데이터 분석, 실현 가능성 담당 네 명이 동시에 조사하고 있어요."
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-analyst",
+        "description": "analysis 메모 작성"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-researcher",
+        "description": "research 메모 작성"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-data-analyst",
+        "description": "data 메모 작성"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-feasibility",
+        "description": "feasibility 메모 작성"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "WebSearch",
+       "input": {
+        "query": "국내 러닝 인구 통계"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/_work/analysis.md",
+        "content": "# analysis.md\n\n(연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/_work/research.md",
+        "content": "# research.md\n\n(연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/_work/data.md",
+        "content": "# data.md\n\n(연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/_work/feasibility.md",
+        "content": "# feasibility.md\n\n(연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-execution-planner",
+        "description": "실행 계획과 재무 추정"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/_work/execution.md",
+        "content": "# 실행 계획\n\n(연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-stakeholder",
+        "description": "의사결정자 관점 검토"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/_work/stakeholder.md",
+        "content": "# 이해관계자 검토\n\n(연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "조사와 실행 계획을 마쳤어요.\n\n**핵심 발견**\n1. 러닝 인구는 늘고 있지만 혼자 달리는 사람의 지속률이 낮아요 (research.md).\n2. 동네 기반 매칭 서비스는 아직 뚜렷한 강자가 없어요 (research.md).\n3. 기존 앱 사용자를 옮겨 오면 획득 비용을 크게 줄일 수 있어요 (data.md).\n\n**손익분기 추정**: 가정대로라면 26개월 차예요. 목표 24개월보다 2개월 늦어요.\n\n**5축 점수**: 시장성 4 · 차별성 3 · 수익성 2 · 실현성 4 · 리스크 대응력 3\n\n이 방향으로 본문을 쓸까요?\n\n[[MINUET-WAIT:DRAFT]]"
+      }
+     ]
+    }
+   },
+   {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "total_cost_usd": 1.42,
+    "result": "조사와 실행 계획을 마쳤어요.\n\n**핵심 발견**\n1. 러닝 인구는 늘고 있지만 혼자 달리는 사람의 지속률이 낮아요 (research.md).\n2. 동네 기반 매칭 서비스는 아직 뚜렷한 강자가 없어요 (research.md).\n3. 기존 앱 사용자를 옮겨 오면 획득 비용을 크게 줄일 수 있어요 (data.md).\n\n**손익분기 추정**: 가정대로라면 26개월 차예요. 목표 24개월보다 2개월 늦어요.\n\n**5축 점수**: 시장성 4 · 차별성 3 · 수익성 2 · 실현성 4 · 리스크 대응력 3\n\n이 방향으로 본문을 쓸까요?\n\n[[MINUET-WAIT:DRAFT]]"
+   }
+  ],
+  [
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "작성 담당이 본문을 쓰고 있어요."
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-writer",
+        "description": "본문 작성"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/businessplan/<slug>.md",
+        "content": "# 동네 러닝 메이트 사업기획서\n\n<!-- SECTION:01_summary -->\n## 1. 한눈에 보기\n시범 사업 예산 승인을 요청한다. (연습 모드 예시)\n<!-- /SECTION -->\n\n<!-- SECTION:10_final -->\n## 10. 최종 요약과 의사결정 요청\n판정: 조건부 추진\n<!-- /SECTION -->\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-reviewer",
+        "description": "최종 검토"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-business/_work/review.md",
+        "content": "# 검토 결과: 통과\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:business-writer",
+        "description": "최종 요약 작성"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "사업기획서를 완성했어요.\n\n- 본문: `<slug>-business/businessplan/<slug>.md`\n- 판정: 조건부 추진\n- 남은 [미정]: 3건\n\n다음 단계로 '보고서로 바꾸기'를 쓸 수 있어요.\n\n[[MINUET-WAIT:DONE]]"
+      }
+     ]
+    }
+   },
+   {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "total_cost_usd": 1.95,
+    "result": "사업기획서를 완성했어요.\n\n- 본문: `<slug>-business/businessplan/<slug>.md`\n- 판정: 조건부 추진\n- 남은 [미정]: 3건\n\n다음 단계로 '보고서로 바꾸기'를 쓸 수 있어요.\n\n[[MINUET-WAIT:DONE]]"
+   }
+  ]
+ ]
+}

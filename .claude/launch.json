@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "minuet-studio",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["studio/server.js"],
+      "env": { "MINUET_STUDIO_NO_OPEN": "1" },
+      "port": 4880
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+**/.claude/settings.local.json
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+# workspace/ — start-project 가 여는 프로젝트 폴더.
+# 규약상 커밋 대상은 <project>/pipeline/ 과 concept-brief.md 뿐이고,
+# 산출물(-plan/·-context/·-design/)은 각 프로젝트 저장소 소관이라 추적하지 않는다.
+workspace/*/*-plan/
+workspace/*/*-context/
+workspace/*/*-design/
+workspace/*/*-business/
+
+# 머신 로컬 세션 락 (자동 생성)
+.claude/scheduled_tasks.lock
+
+# 브라우저 측정용 임시 파일
+.playwright-mcp/
+
+# workspace 의 로컬 테스트 프로젝트와 휴지통 (README 만 추적)
+workspace/*
+!workspace/README.md

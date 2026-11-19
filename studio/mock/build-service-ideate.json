@@ -1,0 +1,360 @@
+{
+ "note": "연습 모드 녹화본. make_mock.py 가 만든다.",
+ "turns": [
+  [
+   {
+    "type": "system",
+    "subtype": "init",
+    "session_id": "mock-session"
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "기획서를 읽고 아이디어 브리핑을 쓰고 있어요."
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-plan/ideate/<run>/brief.md",
+        "content": "# 아이디어 브리핑\n\n집중할 영역: 서비스 전체\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "전문가 다섯 명이 서로의 의견을 보지 않고 동시에 아이디어를 내고 있어요."
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:service-strategy-planner",
+        "description": "아이디어 모드: 동네 러닝 코스 추천"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:service-ux-researcher",
+        "description": "아이디어 모드: 첫 만남 전 짧은 소개 카드"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:service-ux-designer",
+        "description": "아이디어 모드: 약속 상세에서 바로 길찾기"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:service-growth-planner",
+        "description": "아이디어 모드: 함께 달린 기록 공유 카드"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:service-ops-planner",
+        "description": "아이디어 모드: 약속 장소 안전 등급 안내"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-plan/ideate/<run>/strategy.md",
+        "content": "# 아이디어\n\n## 동네 러닝 코스 추천\n- 해결하는 문제: (연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-plan/ideate/<run>/ux-research.md",
+        "content": "# 아이디어\n\n## 첫 만남 전 짧은 소개 카드\n- 해결하는 문제: (연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-plan/ideate/<run>/ux-design.md",
+        "content": "# 아이디어\n\n## 약속 상세에서 바로 길찾기\n- 해결하는 문제: (연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-plan/ideate/<run>/growth.md",
+        "content": "# 아이디어\n\n## 함께 달린 기록 공유 카드\n- 해결하는 문제: (연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-plan/ideate/<run>/ops.md",
+        "content": "# 아이디어\n\n## 약속 장소 안전 등급 안내\n- 해결하는 문제: (연습 모드 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-plan/ideate/<run>/ideas.md",
+        "content": "# 아이디어 우선순위\n\n| 순위 | 아이디어 | 효과 | 노력 |\n|---|---|---|---|\n| P1 | 첫 만남 전 짧은 소개 카드 | 상 | 하 |\n| P1 | 함께 달린 기록 공유 카드 | 상 | 중 |\n| P2 | 약속 상세에서 바로 길찾기 | 중 | 하 |\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "아이디어 5개 묶음과 우선순위를 정리했어요. 전체 내용은 `<slug>-plan/ideate/<run>/ideas.md`에 있어요.\n\n**TOP3**\n1. **첫 만남 전 짧은 소개 카드** (P1 · 효과 상 · 노력 하): 약속 상세에 참여자의 한 줄 소개와 평균 페이스를 보여 줘요.\n2. **함께 달린 기록 공유 카드** (P1 · 효과 상 · 노력 중): 러닝이 끝나면 함께 달린 기록을 이미지로 공유해요.\n3. **약속 상세에서 바로 길찾기** (P2 · 효과 중 · 노력 하): 모임 장소를 지도 앱으로 바로 열어요.\n\n어떤 아이디어를 기획서에 반영할까요? 번호로 골라 주세요. 지금은 보류하려면 \"보류\"라고 답해 주세요.\n\n[[MINUET-WAIT:IDEAS]]"
+      }
+     ]
+    }
+   },
+   {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "total_cost_usd": 0.512,
+    "result": "아이디어 5개 묶음과 우선순위를 정리했어요. 전체 내용은 `<slug>-plan/ideate/<run>/ideas.md`에 있어요.\n\n**TOP3**\n1. **첫 만남 전 짧은 소개 카드** (P1 · 효과 상 · 노력 하): 약속 상세에 참여자의 한 줄 소개와 평균 페이스를 보여 줘요.\n2. **함께 달린 기록 공유 카드** (P1 · 효과 상 · 노력 중): 러닝이 끝나면 함께 달린 기록을 이미지로 공유해요.\n3. **약속 상세에서 바로 길찾기** (P2 · 효과 중 · 노력 하): 모임 장소를 지도 앱으로 바로 열어요.\n\n어떤 아이디어를 기획서에 반영할까요? 번호로 골라 주세요. 지금은 보류하려면 \"보류\"라고 답해 주세요.\n\n[[MINUET-WAIT:IDEAS]]"
+   }
+  ],
+  [
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "고른 아이디어를 기록하고 기획서에 반영하고 있어요."
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-plan/ideate/<run>/decision.md",
+        "content": "# 결정\n\n- 반영: 1, 2\n- 보류: 3\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:service-writer",
+        "description": "수정 묶음: 소개 카드·공유 카드 반영"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": "x",
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-plan/screen/find-run/02-run-detail.md",
+        "content": "# 02 약속 상세\n\n(연습 모드: 소개 카드를 더한 예시)\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Agent",
+       "input": {
+        "subagent_type": "plan-service:service-consistency-qa",
+        "description": "정합성 검증"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "tool_use",
+       "name": "Write",
+       "input": {
+        "file_path": "<slug>-plan/ideate/<run>/qa.md",
+        "content": "# 검증 결과: PASS\n"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "assistant",
+    "parent_tool_use_id": null,
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "아이디어 2개를 기획서에 반영했어요.\n\n- 고친 파일: `<slug>-plan/screen/find-run/02-run-detail.md`\n- 결정 기록: `<slug>-plan/ideate/<run>/decision.md`\n- 검증: PASS\n\n[[MINUET-WAIT:DONE]]"
+      }
+     ]
+    }
+   },
+   {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "total_cost_usd": 0.684,
+    "result": "아이디어 2개를 기획서에 반영했어요.\n\n- 고친 파일: `<slug>-plan/screen/find-run/02-run-detail.md`\n- 결정 기록: `<slug>-plan/ideate/<run>/decision.md`\n- 검증: PASS\n\n[[MINUET-WAIT:DONE]]"
+   }
+  ]
+ ]
+}
